@@ -1,0 +1,8 @@
+{
+  "_comment": "المكان الوحيد لتغيير أرقام التواصل ورابط الموقع. بعد أي تعديل شغّل: node build.mjs",
+  "baseUrl": "https://mustafa-kg.github.io/clock/",
+  "contacts": [
+    { "name": "مصطفى الكعبي", "phone": "07811229124" },
+    { "name": "سيد علي العذاري", "phone": "07812931327" }
+  ]
+}
