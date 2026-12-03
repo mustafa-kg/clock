@@ -2,7 +2,7 @@
 // الاستعمال: node build.mjs        (أو: node build.mjs --changelog <مسار changelog.json>  لتحديث سجل الإصدارات)
 //
 // الصفحات:
-//   index.html          البوابة: افتتاحية الشعار ثم شاشة مقسومة (Clock للكمبيوتر يميناً، Clock للهاتف يساراً)
+//   index.html          الرئيسية: شريط صور ثلاثي الأبعاد مع التمرير (three.js محلياً في assets/vendor) ثم البوابة المقسومة (Clock للكمبيوتر يميناً، Clock للهاتف يساراً)
 //   pc/index.html       Clock للكمبيوتر (برنامج ويندوز): كل محتوى الرئيسية القديمة
 //   phone/index.html    Clock للهاتف (تطبيق أندرويد مستقل)
 //   systems/*.html      صفحة لكل نظام
@@ -59,7 +59,7 @@ const words = (text, start = 0) => {
 };
 // رقم إصدار للملفات (يتغير مع محتواها) حتى لا يبقى المتصفح على نسخة قديمة
 const ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets', f))).digest('hex').slice(0, 8);
-const V = Object.fromEntries(['style.css', 'site.js', 'gate.css', 'gate.js'].map(f => [f, ver(f)]));
+const V = Object.fromEntries(['style.css', 'site.js', 'gate.css', 'gate.js', 'hero.css', 'hero.js'].map(f => [f, ver(f)]));
 
 // أبعاد الصور (الملفات في assets/img بعرضين 640 و1280، وصور الهاتف بعرض 390)
 const DESK = { w: 1280, h: 746 };
@@ -310,7 +310,14 @@ const faqLd = list => ({ '@context': 'https://schema.org', '@type': 'FAQPage', m
 const crumbsLd = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
 const HERO_POSE = 'data-pose="0.5 0.3 0.08 -6" data-pose-m="0.86 0.13 0.13 -6"';
 
-// ---------- البوابة (الصفحة الرئيسية) ----------
+// ---------- الرئيسية: الشريط ثلاثي الأبعاد ثم البوابة ----------
+// القسم الأول (assets/hero.js + hero.css): عنوان من سطرين يتحركان باتجاهين متعاكسين، وشريط صور البرنامج يلتف بالمشهد
+// أثناء النزول ثم تستقر صور الأنظمة الستة في شبكة 3×2، وكل صورة رابط لصفحة نظامها.
+// بلا WebGL أو مع «تقليل الحركة» أو جهاز ضعيف: العنوان وشبكة صور عادية (هذا هو HTML الأساسي، و hero.js يضيف الحركة فوقه).
+// القسم الثاني: البوابة المقسومة (Clock للكمبيوتر / Clock للهاتف).
+const RIBBON_EXTRA = [['standalone-home', 2], ['standalone-sell', 5]]; // صور الشريط فقط (تطبيق الهاتف) ومكانها في الشريط
+// صورة كل نظام في شبكة الرئيسية: شاشات مختلفة الشكل حتى لا تتشابه الصور الست
+const HOME_IMG = { ...SYSTEM_STORY_IMG, mall: 'mall-home', pharmacy: 'pharmacy-low-stock', computers: 'computers-pc-build' };
 function gatePage() {
   const pre = '';
   const title = 'Clock: برنامج كاشير ومحاسبة للمحلات في العراق، للكمبيوتر وللهاتف';
@@ -318,21 +325,54 @@ function gatePage() {
   const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Clock', url: BASE, inLanguage: 'ar' };
   // روابط الرئيسية القديمة (#systems و #faq ...) صارت في صفحة الكمبيوتر
   const oldAnchors = ['systems', 'story', 'new', 'mobile', 'features', 'start', 'faq', 'contact'];
-  const boot = `<script>(function(){var r=document.documentElement,h=location.hash.slice(1);if(${JSON.stringify(oldAnchors)}.indexOf(h)>-1){location.replace('pc/#'+h);return}try{if(sessionStorage.getItem('clock-intro'))r.classList.add('intro-seen')}catch(e){}setTimeout(function(){if(!window.__gateReady)r.classList.add('reveal-all')},2500)})()</script>\n<link rel="preload" as="image" href="assets/logo-256.webp">\n`;
-  return `${head({ title, description, canonical: BASE, pre, jsonld: [siteLd, softwareLd], css: ['gate.css'], js: ['gate.js'], extraHead: boot })}
-<body class="gate-page">
+  // الحركة ثلاثية الأبعاد فقط إذا: المتصفح فيه WebGL2، والزائر لم يطلب تقليل الحركة، والجهاز ليس ضعيفاً
+  const boot = `<script>(function(){var r=document.documentElement,h=location.hash.slice(1);if(${JSON.stringify(oldAnchors)}.indexOf(h)>-1){location.replace('pc/#'+h);return}var n=navigator,w=(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceMemory<=2);if(window.WebGL2RenderingContext&&!w&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('rb-3d');setTimeout(function(){if(!window.__gateReady)r.classList.add('reveal-all')},2500)})()</script>\n`;
+  const sysCards = SYSTEMS.map(s => ({ s, img: HOME_IMG[s.key] }));
+  // ترتيب الشريط: صور الأنظمة بالترتيب، وبينها صورتا تطبيق الهاتف
+  const ribbon = sysCards.map((c, k) => ({ src: `assets/img/${c.img}`, kind: 'pc', slot: k }));
+  for (const [img, at] of RIBBON_EXTRA) ribbon.splice(at, 0, { src: `assets/img/${img}`, kind: 'phone', slot: -1 });
+  const grid = sysCards.map(({ s, img }) => {
+    const alt = (s.shots.find(x => x[0] === img) || [img, `الشاشة الرئيسية في نظام ${s.name} ببيانات تجريبية`])[1];
+    return `<li><a href="systems/${s.file}">${picture(img, alt, pre, { sizes: '(min-width: 700px) 31vw, 47vw' })}<span class="rb-name">${s.name}</span></a></li>`;
+  }).join('\n          ');
+  return `${head({ title, description, canonical: BASE, pre, jsonld: [siteLd, softwareLd], css: ['gate.css', 'hero.css'], js: ['gate.js', 'hero.js'], extraHead: boot })}
+<body class="gate-page home">
 <a class="skip" href="#gate">تخطَّ إلى المحتوى</a>
-<header class="gate-top">
-  <a class="g-pill" href="changelog.html">سجل التحديثات</a>
-  <a class="brand" href="./" aria-label="Clock">
-    <img class="brand-logo" src="assets/logo-256.webp" width="256" height="256" alt="">
-    <span class="word" aria-hidden="true" dir="ltr"><i>C</i><i>l</i><i>o</i><i>c</i><i>k</i></span>
-  </a>
-  <a class="g-pill g-wa" href="${waLink(CONTACTS[0].intl, WA_TEXT.any)}" rel="noopener">${icon('chat', 'ico ico-sm')}<span>واتساب</span></a>
+<header class="home-top">
+  <a class="h-brand" href="./" aria-label="Clock، الصفحة الرئيسية"><img src="assets/logo-64.webp" width="64" height="64" alt=""><span>Clock</span></a>
+  <nav class="h-pills" aria-label="روابط سريعة">
+    <a class="h-pill" href="${waLink(CONTACTS[0].intl, WA_TEXT.any)}" rel="noopener">${icon('chat', 'ico ico-sm')}<span>واتساب</span></a>
+    <a class="h-pill" href="changelog.html">سجل التحديثات</a>
+  </nav>
 </header>
 
-<main id="gate" class="gate" data-active="none" tabindex="-1">
-  <h1 class="sr">Clock: برنامج كاشير ومحاسبة للمحلات في العراق، للكمبيوتر وللهاتف</h1>
+<main id="main">
+<section class="rb" aria-labelledby="rb-h">
+  <div class="rb-track">
+    <div class="rb-stage" data-cards='${esc(JSON.stringify(ribbon))}'>
+      <div class="rb-fx" aria-hidden="true"><div class="rb-glow"></div><div class="rb-hair"></div><div class="rb-plus"></div></div>
+      <div class="rb-head">
+        <h1 id="rb-h" class="rb-h1"><span class="rb-l rb-l1">كل محلك</span> <span class="rb-l rb-l2">بضغطة</span><span class="sr">: Clock، برنامج كاشير ومحاسبة للمحلات في العراق، للكمبيوتر وللهاتف</span></h1>
+        <p class="rb-cap">كاشير ومحاسبة للمحلات في العراق، بدون إنترنت</p>
+      </div>
+      <canvas class="rb-canvas" aria-hidden="true"></canvas>
+      <div class="rb-rows" aria-hidden="true"><span></span><span></span></div>
+      <p class="rb-label">ستة أنظمة، اختر نوع محلك</p>
+      <ul class="rb-grid" aria-label="الأنظمة">
+          ${grid}
+      </ul>
+      <div class="rb-pill" aria-hidden="true"></div>
+      <div class="rb-foot">
+        <p class="rb-f1">Clock للكمبيوتر ولهاتف أندرويد</p>
+        <p class="rb-f2">${SYSTEMS.map(s => s.name).join(' / ')}</p>
+        <a class="rb-f3" href="#gate">اختر نسختك <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="gate" class="gate" data-active="none" tabindex="-1">
+  <h2 class="sr">اختر نسختك: Clock للكمبيوتر أو Clock للهاتف</h2>
   <div class="pc-panel" aria-hidden="true"></div>
 
   <section class="side side--pc" data-side="pc" aria-labelledby="pc-title">
@@ -342,7 +382,7 @@ function gatePage() {
       <p class="lede">كاشير ومحاسبة على حاسبة محلك، بدون إنترنت.</p>
       <a class="cta" href="pc/">ادخل Clock للكمبيوتر ${icon('arrow', 'ico ico-sm')}</a>
     </div>
-    <div class="side-art">${laptop(picture('phones-cashier', 'شاشة الكاشير في Clock للكمبيوتر ببيانات تجريبية: أجهزة موبايل في السلة والمجموع بالدينار', pre, { eager: true, sizes: '(orientation: portrait) 64vw, 46vw' }))}</div>
+    <div class="side-art">${laptop(picture('phones-cashier', 'شاشة الكاشير في Clock للكمبيوتر ببيانات تجريبية: أجهزة موبايل في السلة والمجموع بالدينار', pre, { sizes: '(orientation: portrait) 64vw, 46vw' }))}</div>
   </section>
 
   <section class="side side--phone" data-side="phone" aria-labelledby="phone-title">
@@ -352,12 +392,10 @@ function gatePage() {
       <p class="lede">البرنامج كله على هاتف أندرويد، بلا حاسبة وبلا إنترنت.</p>
       <a class="cta" href="phone/">ادخل Clock للهاتف ${icon('arrow', 'ico ico-sm')}</a>
     </div>
-    <div class="side-art">${phoneFrame(phonePic('standalone-home', '', pre).replace('loading="lazy"', 'fetchpriority="high"'))}</div>
+    <div class="side-art">${phoneFrame(phonePic('standalone-home', '', pre))}</div>
   </section>
+</div>
 </main>
-
-<div class="intro" aria-hidden="true"><div class="intro-half intro-half--l"></div><div class="intro-half intro-half--r"></div></div>
-<button class="intro-skip" type="button">تخطي</button>
 
 <footer class="gate-foot">
   <div class="gf-in">
