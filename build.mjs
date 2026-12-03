@@ -378,7 +378,7 @@ function gatePage() {
       <p class="lede">البرنامج كله على هاتف أندرويد وحده، بلا حاسبة وبلا إنترنت. بياناتك داخل هاتفك، والوصل على طابعة بلوتوث.</p>
       <a class="cta" href="phone/">ادخل Clock للهاتف ${icon('arrow', 'ico ico-sm')}</a>
     </div>
-    <div class="side-art">${phoneFrame(splash(pre, true))}</div>
+    <div class="side-art">${phoneFrame(phonePic('standalone-home', '', pre).replace('loading="lazy"', 'fetchpriority="high"'))}</div>
   </section>
 </main>
 
@@ -539,9 +539,9 @@ function phonePage() {
 
   const tabsStory = story({
     id: 'app', pre, device: 'phone', flip: true, cls: 'story-phone story-tabs',
-    head: secHead('app', 'شاشة مصممة للهاتف', 'شريط سفلي بخمسة أزرار، وكل زر يفتح قسمه. الرسم توضيحي بأسماء الأزرار الحقيقية.'),
+    head: secHead('app', 'شاشة مصممة للهاتف', 'شريط سفلي بخمسة أزرار، وكل زر يفتح قسمه. الصور من التطبيق نفسه ببيانات تجريبية.'),
     steps: PHONE_TABS.map(([k, label, t, d]) => ({
-      screen: phoneMock(k),
+      img: 'standalone-' + k, alt: 'تطبيق Clock للهاتف ببيانات تجريبية: ' + label,
       html: `<span class="st-badge">${icon(TAB_ICON[k])}${label}</span><h3>${t}</h3><p>${d}</p>`
     }))
   });
@@ -567,7 +567,7 @@ ${header(pre, 'phone')}
       </ul>
     </div>
     <div class="hero-visual">
-      ${phoneFrame(splash(pre, true), 'hero-device')}
+      ${phoneFrame(phonePic('standalone-home', 'تطبيق Clock للهاتف ببيانات تجريبية: الشاشة الرئيسية', pre).replace('loading="lazy"', 'fetchpriority="high"'), 'hero-device')}
       <ul class="chips" aria-label="من ميزات التطبيق">
         <li class="chip chip-1" style="--d:0">${icon('camera')}باركود بالكاميرا</li>
         <li class="chip chip-2" style="--d:1">${icon('wifi')}يشتغل بدون إنترنت</li>
