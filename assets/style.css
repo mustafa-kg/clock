@@ -1,4 +1,4 @@
-/* Clock: ألوان من أيقونة البرنامج (أزرق ليلي وبرتقالي الكيس).
+/* Clock: ألوان من أيقونة البرنامج (أزرق ليلي وبرتقالي الكيس). صفحة الكمبيوتر بلون الليل، وصفحة الهاتف بطلها برتقالي.
    الحركة: تمرير قصصي فقط. لا حركة مستمرة، لا backdrop-filter، لا filter متحرك. transform و opacity فقط،
    وكل نص يرجع transform: none بعد ظهوره حتى يبقى حاداً. */
 :root {
@@ -114,7 +114,7 @@ p { margin: 0 0 1em; }
 .menu-list { position: absolute; inset-inline-end: 0; top: 54px; display: grid; min-width: 210px; background: var(--night-2); border: 1px solid rgba(255, 255, 255, .1); border-radius: var(--radius); padding: .5rem; box-shadow: 0 20px 40px rgba(0, 0, 0, .4); }
 .menu-list a { padding: .65rem .85rem; border-radius: var(--radius-sm); color: var(--on-night); text-decoration: none; }
 .menu-list a:hover { background: rgba(255, 255, 255, .08); }
-@media (min-width: 1000px) { .nav { display: flex; } .top-cta { margin-inline-start: .4rem; } .menu { display: none; } }
+@media (min-width: 1120px) { .nav { display: flex; } .top-cta { margin-inline-start: .4rem; } .menu { display: none; } }
 @media (max-width: 380px) { .top-cta { display: none; } .menu { margin-inline-start: auto; } }
 
 /* ---------- البطل: خلفية ثابتة (تدرجات مرسومة مرة واحدة) ---------- */
@@ -319,7 +319,7 @@ dd { margin: 0; color: var(--ink-2); font-size: .97rem; }
 .rel li::marker { color: var(--accent); }
 
 /* ---------- التذييل ---------- */
-.foot { background: #070a26; color: var(--on-night-2); padding: 3.5rem 0 6rem; font-size: .98rem; }
+.foot { position: relative; z-index: 46; background: #070a26; color: var(--on-night-2); padding: 3.5rem 0 6rem; font-size: .98rem; }
 .foot a { color: var(--on-night); text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
 .foot-in { display: grid; gap: 2rem; grid-template-columns: 1fr; }
@@ -353,3 +353,170 @@ dd { margin: 0; color: var(--ink-2); font-size: .97rem; }
   .js .reveal, .js .fade-up, .js .w > span, .js .chip, .js .hero-visual .hero-laptop { opacity: 1 !important; transform: none !important; transition: none !important; }
   .js .st-img, .js .st .st-in, .steps::before, .stage-par { transition: none !important; transform: none !important; }
 }
+
+/* =====================================================================
+   صفحتا المسار (Clock للكمبيوتر و Clock للهاتف) وصفحات الأنظمة
+   ===================================================================== */
+
+/* ---------- الرأس: اسم الصفحة، وزر للصفحة الأخرى ---------- */
+.brand small { font-size: .78rem; font-weight: 500; color: var(--on-night-2); padding: .1rem .55rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; margin-inline-start: .1rem; }
+.switch { display: none; align-items: center; gap: .4rem; min-height: 40px; padding: .3rem .95rem; border-radius: 999px; color: var(--on-night); text-decoration: none; font-size: .92rem; font-weight: 600; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22); transition: background-color .2s, border-color .2s, scale .12s ease; margin-inline-start: auto; }
+.switch:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .5); }
+.switch + .top-cta { margin-inline-start: .5rem; }
+@media (min-width: 640px) { .switch { display: inline-flex; } }
+@media (min-width: 1120px) { .switch { margin-inline-start: .6rem; } }
+.menu-switch { font-weight: 600; display: flex !important; align-items: center; gap: .45rem; border-top: 1px solid rgba(255, 255, 255, .1); border-radius: 0 !important; }
+.menu-switch .ico { color: #ffb37a; }
+
+/* ---------- أزرار إضافية ---------- */
+.btn-light { background: #fff; color: #8a2c07; box-shadow: 0 12px 28px -14px rgba(60, 15, 0, .6); }
+.btn-light:hover { background: #fff3ea; }
+.btn.is-pressed, .switch.is-pressed, .chips-row a.is-pressed { scale: .97; }
+
+/* ---------- بطل صفحة الهاتف: برتقالي مثل لوحته في البوابة ---------- */
+.hero-phone {
+  --on-night-2: rgba(255, 255, 255, .9);
+  background:
+    radial-gradient(55% 70% at 85% 0%, rgba(255, 190, 130, .45), transparent 70%),
+    radial-gradient(45% 60% at 5% 100%, rgba(12, 17, 64, .35), transparent 70%),
+    linear-gradient(180deg, #cf4c0e, #a9370a);
+}
+.hero-phone .kicker { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .28); color: #fff; }
+.hero-phone .dot { background: #fff; }
+.hero-phone .display .l2 > span { color: #ffdcc2; }
+.hero-phone .hero-facts .ico { color: #fff; }
+.hero-phone .btn-glass { border-color: rgba(255, 255, 255, .55); color: #fff; }
+.hero-phone .chip .ico { color: #a9370a; }
+.hero-facts a { color: inherit; }
+.hero-phone .hero-visual .phone { max-width: 290px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1) inset, 0 40px 80px -30px rgba(40, 8, 0, .7); }
+.js .hero-visual .hero-device:not(.laptop) { opacity: 0; transform: translateY(40px) rotate(-4deg); transition: opacity 1s .3s var(--ease), transform 1.2s .3s var(--ease); }
+.js .is-ready .hero-visual .hero-device:not(.laptop) { opacity: 1; transform: rotate(-3deg); }
+.hero-phone .chip-1 { top: 6%; inset-inline-start: -4%; }
+.hero-phone .chip-2 { top: 38%; inset-inline-end: 0; }
+.hero-phone .chip-3 { bottom: 26%; inset-inline-start: -6%; }
+.hero-phone .chip-4 { bottom: 4%; inset-inline-end: 4%; }
+@media (min-width: 960px) { .hero-phone .hero-in { grid-template-columns: 1.2fr .8fr; } }
+
+/* شاشة الشعار في التطبيق المستقل */
+.splash { aspect-ratio: 390 / 797; display: grid; place-items: center; background: radial-gradient(70% 45% at 50% 45%, #232c86, #0c1140 70%); }
+.splash img { width: 46%; height: auto; }
+
+/* ---------- رسم شاشة Clock للهاتف (توضيحي: أسماء حقيقية بلا أرقام) ---------- */
+.pm { aspect-ratio: 390 / 797; display: flex; flex-direction: column; background: #0f1424; color: #e6e9f5; font-size: 11px; line-height: 1.4; text-align: start; }
+.pm-top { margin: 0; padding: 14px 14px 10px; font-weight: 700; font-size: 13px; border-bottom: 1px solid #1f2740; }
+.pm-body { flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 10px 10px 8px; overflow: hidden; }
+.pm-nav { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid #1f2740; padding: 6px 2px 9px; background: #121830; }
+.pm-tab { display: grid; justify-items: center; gap: 2px; color: #8b93b8; }
+.pm-tab .ico { width: 16px; height: 16px; }
+.pm-tab b { font-weight: 500; font-size: 9px; }
+.pm-tab.on { color: #fff; }
+.pm-tab.on .ico { color: #ff9a5a; }
+.pm-l { display: block; height: 7px; width: var(--w, 60%); border-radius: 4px; background: #2a3354; }
+.pm-hi { margin: 2px 0 4px; }
+.pm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.pm-card { display: grid; gap: 6px; padding: 9px; border-radius: 10px; background: #161d36; border: 1px solid #222b4a; }
+.pm-card small, .pm-row small { font-size: 10px; color: #b9c0de; }
+.pm-h { margin: 6px 0 0; font-size: 11px; font-weight: 700; }
+.pm-row { display: flex; align-items: center; gap: 7px; padding: 8px 9px; border-radius: 9px; background: #161d36; }
+.pm-row .ico { width: 14px; height: 14px; color: #ff9a5a; }
+.pm-search { display: flex; align-items: center; gap: 7px; padding: 8px 9px; border-radius: 10px; background: #161d36; border: 1px solid #222b4a; }
+.pm-search .ico { width: 14px; height: 14px; color: #8b93b8; flex: none; }
+.pm-search .pm-l { flex: 1; }
+.pm-search .ico:last-child { color: #ff9a5a; }
+.pm-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 9px; border-radius: 9px; background: #141a31; }
+.pm-qty { display: flex; gap: 5px; }
+.pm-qty i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; background: #252e52; font-style: normal; font-size: 11px; color: #fff; }
+.pm-bar { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; border-radius: 10px; background: #15803d; color: #fff; }
+.pm-bar .ico { width: 14px; height: 14px; }
+.pm-bar small { font-size: 11px; font-weight: 600; }
+.pm-sheet { margin-top: auto; display: grid; gap: 9px; padding: 12px 10px; border-radius: 14px 14px 8px 8px; background: #1b2342; border: 1px solid #2a3560; }
+.pm-acts { display: flex; flex-wrap: wrap; gap: 5px; }
+.pm-acts small { padding: 4px 8px; border-radius: 999px; background: #262f57; font-size: 9.5px; }
+.pm-acts small:nth-child(3) { background: #15803d; }
+.pm-more .pm-row { padding: 9px 10px; }
+
+/* ---------- أقسام صفحة الهاتف ---------- */
+.sec { padding: 5rem 0; }
+.sec-what { background: var(--surface); }
+.sec-data { background: var(--surface-2); }
+.pgrid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .pgrid { grid-template-columns: repeat(3, 1fr); } }
+.pcard { padding: 1.4rem 1.4rem 1.1rem; }
+.pcard h3 { font-size: 1.2rem; margin-bottom: .35rem; }
+.pcard p { color: var(--ink-2); margin: 0; font-size: .99rem; }
+.fg-warm { background: linear-gradient(135deg, #e0591a, #a9370a); }
+.sys-row { margin-top: 2rem; }
+.data-in { display: grid; gap: 1.6rem; align-items: start; }
+@media (min-width: 900px) { .data-in { grid-template-columns: 1.2fr .9fr; gap: 3rem; } }
+.dlist { display: grid; gap: 1rem; }
+.dlist > div { padding: 1.1rem 1.2rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.dlist dt { display: flex; align-items: center; gap: .5rem; font-size: 1.08rem; margin-bottom: .2rem; }
+.dlist dt .ico { color: var(--wa); }
+.upd { padding: 1.5rem 1.5rem .8rem; }
+.upd h3 { font-size: 1.25rem; }
+.upd dl > div { padding: .55rem 0; border-top: 1px solid var(--line); }
+.also-pc { margin: 2rem 0 0; color: var(--ink-2); }
+.sys-where { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; color: var(--on-night-2); margin: 0; }
+.sys-where a { color: var(--on-night); }
+.sys-where .ico { color: #ffb37a; }
+.foot-people { margin-top: .8rem !important; }
+.foot-people li { padding: .15rem 0; }
+
+/* ---------- الشعار الطائر: طبقة ثابتة فوق المحتوى وتحت الرأس ---------- */
+.fly-layer { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+.fly { position: absolute; top: 0; left: 0; width: 100px; height: 100px; transform-origin: 50% 50%; will-change: transform; }
+.fly img { width: 100%; height: 100%; display: block; }
+html:not(.js) .fly-layer { display: none; }
+
+/* ---------- ميلان البطاقات مع الماوس (القيم من site.js) ---------- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .js .tilt.in {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .9s var(--ease) calc(var(--d, 0) * 80ms), opacity .8s var(--ease) calc(var(--d, 0) * 80ms), box-shadow .4s var(--ease), border-color .3s;
+  }
+  .js .tilt.in:hover { transition: transform .12s ease-out, box-shadow .3s var(--ease), border-color .2s; }
+  .fg-ico { transition: scale .45s cubic-bezier(.3, 1.3, .5, 1), rotate .45s cubic-bezier(.3, 1.3, .5, 1); }
+  .card:hover .fg-ico { scale: 1.08; rotate: -6deg; }
+  .switch:hover .ico, .btn-ghost:hover .ico-sm { translate: -2px 0; transition: translate .25s var(--ease); }
+}
+
+/* ---------- الانتقال بين الصفحات، والأقسام تدخل وتخرج مع التمرير ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: pg-out .22s ease-in both; }
+  ::view-transition-new(root) { animation: pg-in .38s var(--ease) both; }
+}
+@keyframes pg-out { to { opacity: 0; } }
+@keyframes pg-in { from { opacity: 0; } }
+@keyframes secIn { from { opacity: 0; translate: 0 60px; } }
+@keyframes secOut { to { opacity: .2; scale: .97; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .path main > section[data-pose]:not(.hero):not(.contact) {
+      transform-origin: 50% 0;
+      animation: secIn linear both, secOut linear both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 360px, exit 30% exit 100%;
+    }
+    .path main > .hero[data-pose] { transform-origin: 50% 0; animation: secOut linear both; animation-timeline: view(); animation-range: exit 30% exit 100%; }
+    .path main > .contact[data-pose] { animation: secIn linear both; animation-timeline: view(); animation-range: entry 0% entry 360px; }
+  }
+}
+
+/* ---------- ضيّق: 360 بكسل ---------- */
+@media (max-width: 420px) {
+  .brand small { display: none; }
+  .hero-acts .btn-lg { width: 100%; }
+  .hero-phone .chip-1, .hero-phone .chip-4 { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-visual .hero-device:not(.laptop) { opacity: 1 !important; transform: rotate(-3deg) !important; transition: none !important; }
+  .tilt { transform: none !important; }
+  .btn.is-pressed { scale: none; }
+}
+
+/* العناصر التي تدخل من الجانب لا تمد عرض الصفحة على الهاتف (clip لا يكسر التثبيت sticky) */
+main > section, .foot { overflow-x: clip; }
+.p-phone .top:not(.scrolled) .top-cta { background: #fff; color: #8a2c07; box-shadow: none; }
