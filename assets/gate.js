@@ -131,7 +131,7 @@
     // ننتظر الخط حتى تُقاس الكلمة بحجمها النهائي، والشعار حتى لا يطير فارغاً (بحد أقصى ثانية)
     const logo = brand.querySelector('.brand-logo');
     const waits = [
-      document.fonts && document.fonts.load ? document.fonts.load('700 28px "Readex Pro"').catch(() => {}) : null,
+      document.fonts && document.fonts.load ? document.fonts.load('800 28px "Alexandria"').catch(() => {}) : null,
       logo.decode ? logo.decode().catch(() => {}) : null
     ].filter(Boolean);
     Promise.race([Promise.all(waits), new Promise(r => setTimeout(r, 1000))]).then(playIntro);

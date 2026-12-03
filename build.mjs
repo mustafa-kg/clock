@@ -13,8 +13,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import {
-  SYSTEMS, FEATURE_GROUPS, FAQ, STEPS, SITE_NAME, STATS, HERO_CHIPS, STORY, SHOT_TEXT, SYSTEM_STORY_IMG, NEW_STEPS, PHONE_STEPS,
-  PHONE_STATS, PHONE_SECTIONS, PHONE_TABS, PHONE_ONLY, PHONE_DATA, PHONE_UPDATES, PHONE_FAQ
+  SYSTEMS, FEATURE_GROUPS, FAQ, STEPS, SITE_NAME, STORY, SHOT_TEXT, SYSTEM_STORY_IMG,
+  PHONE_SECTIONS, PHONE_TABS, PHONE_ONLY, PHONE_FAQ, PC_HIGHLIGHTS, PHONE_HIGHLIGHTS, PHONE_START
 } from './src/content.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -112,35 +112,7 @@ function phonePic(name, alt, pre, cls = '') {
 const laptop = (inner, cls = '') => `<div class="laptop ${cls}"><div class="laptop-screen">${inner}</div><div class="laptop-base" aria-hidden="true"></div></div>`;
 const phoneFrame = (inner, cls = '') => `<div class="phone ${cls}"><div class="phone-screen">${inner}</div></div>`;
 
-// شاشة الشعار في التطبيق المستقل: لون الصفحة والشعار في الوسط (Clock-Phone docs/mobile-patches.md 0.6.3)
-const splash = (pre, eager = false) => `<div class="splash"><img src="${pre}assets/logo-256.webp" width="256" height="256" alt="" ${eager ? '' : 'loading="lazy" '}decoding="async"></div>`;
-
-// رسم توضيحي لشاشة Clock للهاتف: أسماء الأزرار والأقسام حقيقية (shell-nav.js و shell.js)، والأرقام غير موجودة عمداً (خطوط رمادية)
 const TAB_ICON = { home: 'home', sell: 'cart', items: 'box', debts: 'users', more: 'dots' };
-function phoneMock(tab, cls = '') {
-  const nav = PHONE_TABS.map(([k, label]) => `<span class="pm-tab${k === tab ? ' on' : ''}">${icon(TAB_ICON[k])}<b>${label}</b></span>`).join('');
-  const line = (w = 60) => `<i class="pm-l" style="--w:${w}%"></i>`;
-  const bodies = {
-    home: `<p class="pm-hi">${line(46)}</p>
-      <div class="pm-grid"><span class="pm-card"><small>مبيعات اليوم</small>${line(70)}</span><span class="pm-card"><small>الربح</small>${line(55)}</span></div>
-      <p class="pm-h">يحتاج انتباهك</p>
-      <span class="pm-row">${icon('box')}<small>النواقص</small></span>
-      <span class="pm-row">${icon('receipt')}<small>المستحق اليوم</small></span>
-      <span class="pm-row">${icon('pulse')}<small>الصلاحية</small></span>
-      <span class="pm-row">${icon('check')}<small>أجهزة صيانة جاهزة</small></span>`,
-    sell: `<span class="pm-search">${icon('search')}${line(50)}${icon('camera')}</span>
-      ${[62, 48, 70, 54, 40].map(w => `<span class="pm-item">${line(w)}<span class="pm-qty"><i>−</i><i>+</i></span></span>`).join('')}
-      <span class="pm-bar">${icon('cart')}<small>السلة</small></span>`,
-    items: `<span class="pm-search">${icon('search')}${line(50)}</span>
-      ${[58, 72, 46, 64, 50, 68].map(w => `<span class="pm-item">${line(w)}${line(18)}</span>`).join('')}`,
-    debts: `${[55, 68, 44].map(w => `<span class="pm-item">${line(w)}${line(20)}</span>`).join('')}
-      <span class="pm-sheet">${line(40)}<span class="pm-acts"><small>تسديد</small><small>كشف</small><small>واتساب</small><small>دين جديد</small><small>طباعة</small></span></span>`,
-    more: ['الموردون', 'الأقساط', 'الصيانة', 'التقارير', 'الموظفون', 'الإعدادات', 'الوضع الليلي', 'اللغة / Language'].map(t => `<span class="pm-row"><small>${t}</small></span>`).join('')
-  };
-  const title = PHONE_TABS.find(t => t[0] === tab)[1];
-  return `<div class="pm pm-${tab}${cls ? ' ' + cls : ''}" aria-hidden="true"><p class="pm-top">${title}</p><div class="pm-body">${bodies[tab]}</div><div class="pm-nav">${nav}</div></div>`;
-}
-
 /*
  * قصة تمرير: صورة ثابتة (laptop أو phone) تتبدل كلما مرت خطوة من الخطوات.
  * steps: [{ img, alt, html, screen }] — img فارغ = تبقى الصورة السابقة، وعلى الهاتف تظهر الخطوة بلا صورة.
@@ -214,9 +186,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="${pre}assets/icon-32.png">
 <link rel="apple-touch-icon" href="${pre}assets/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&amp;display=swap">
+<link rel="preload" href="${pre}assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
 ${css.map(f => `<link rel="stylesheet" href="${pre}assets/${f}?v=${V[f]}">`).join('\n')}
 <script>document.documentElement.classList.add('js')</script>
 ${extraHead}${js.map(f => `<script src="${pre}assets/${f}?v=${V[f]}" defer></script>`).join('\n')}
@@ -232,8 +202,8 @@ function header(pre, page) {
   const here = page === 'pc' || page === 'phone';
   const sec = (base, id) => here ? `#${id}` : `${base}#${id}`;
   const nav = {
-    phone: [['what', 'الأقسام'], ['app', 'الشاشة'], ['phone-only', 'خاص بالهاتف'], ['data', 'بياناتك'], ['faq', 'أسئلة']].map(([id, t]) => [sec(ph, id), t]),
-    pc: [['systems', 'الأنظمة'], ['story', 'شلون يشتغل'], ['new', 'الجديد'], ['features', 'الميزات'], ['faq', 'أسئلة']].map(([id, t]) => [sec(pc, id), t])
+    phone: [['app', 'الشاشات'], ['phone-only', 'المميزات'], ['faq', 'أسئلة']].map(([id, t]) => [sec(ph, id), t]),
+    pc: [['systems', 'الأنظمة'], ['story', 'شلون يشتغل'], ['features', 'الميزات'], ['faq', 'أسئلة']].map(([id, t]) => [sec(pc, id), t])
   };
   const list = (page === 'phone' ? nav.phone : nav.pc).map(([h, t]) => `<a href="${h}">${t}</a>`);
   if (!here) list.push(`<a href="${pre}changelog.html"${page === 'changelog' ? ' aria-current="page"' : ''}>سجل التحديثات</a>`);
@@ -257,16 +227,21 @@ function header(pre, page) {
 </header>`;
 }
 
+// التواصل، ومعه خطوات البدء (تسلسل حقيقي) في صفحتي الكمبيوتر والهاتف
 function contactSection(kind = 'any', pose = '') {
   const lead = kind === 'phone' ? 'اسألنا عن Clock للهاتف، أو اطلب نشوفك التطبيق. الواتساب أسرع.' : 'اسألنا عن النظام المناسب لمحلك، أو اطلب نشوفك البرنامج. الواتساب أسرع.';
+  const steps = kind === 'phone' ? PHONE_START : kind === 'pc' ? STEPS : null;
   return `<section class="contact" id="contact" aria-labelledby="contact-h"${poseAttrs(pose)}>
   <div class="wrap contact-in">
-    <div class="reveal r-start">
+    <div class="contact-head">
       <h2 id="contact-h">جاهز ترتب حسابات محلك؟</h2>
       <p class="sec-lead">${lead}</p>
     </div>
+    ${steps ? `<ol class="steps" id="start" aria-label="شلون تبدي">
+      ${steps.map(([t, d], i) => `<li><span class="step-n" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n      ')}
+    </ol>` : ''}
     <ul class="people">
-    ${CONTACTS.map((c, i) => `<li class="person reveal r-up" style="--d:${i}">
+    ${CONTACTS.map((c, i) => `<li class="person">
       <p class="person-name">${esc(c.name)}</p>
       <p class="person-num" dir="ltr">${c.display}</p>
       <div class="person-acts">
@@ -329,11 +304,6 @@ const softwareLd = {
 };
 const faqLd = list => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const crumbsLd = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
-const statsHtml = (list, label) => `<section class="stats" aria-label="${label}"${poseAttrs()}>
-  <div class="wrap stats-in">
-    ${list.map((s, i) => `<div class="stat reveal r-up" style="--d:${i}"><p class="stat-n">${s.pre ? `<small>${s.pre}</small> ` : ''}<span data-count="${s.n}">${s.n}</span></p><p class="stat-l">${s.label}</p></div>`).join('\n    ')}
-  </div>
-</section>`;
 const HERO_POSE = 'data-pose="0.5 0.3 0.08 -6" data-pose-m="0.86 0.13 0.13 -6"';
 
 // ---------- البوابة (الصفحة الرئيسية) ----------
@@ -365,7 +335,7 @@ function gatePage() {
     <div class="side-copy">
       <p class="tag">${icon('monitor', 'ico ico-sm')}ويندوز 10 و11</p>
       <h2 class="mark" id="pc-title"><span class="mark-main" dir="ltr">Clock</span> <span class="mark-sub">للكمبيوتر</span></h2>
-      <p class="lede">كاشير ومحاسبة على حاسبة محلك بدون إنترنت: الباركود والميزان، المخزن، الديون والأقساط، والتقارير. ستة أنظمة حسب نوع محلك.</p>
+      <p class="lede">كاشير ومحاسبة على حاسبة محلك، بدون إنترنت.</p>
       <a class="cta" href="pc/">ادخل Clock للكمبيوتر ${icon('arrow', 'ico ico-sm')}</a>
     </div>
     <div class="side-art">${laptop(picture('phones-cashier', 'شاشة الكاشير في Clock للكمبيوتر ببيانات تجريبية: أجهزة موبايل في السلة والمجموع بالدينار', pre, { eager: true, sizes: '(orientation: portrait) 64vw, 46vw' }))}</div>
@@ -375,7 +345,7 @@ function gatePage() {
     <div class="side-copy">
       <p class="tag">${icon('smartphone', 'ico ico-sm')}أندرويد 7 فما فوق</p>
       <h2 class="mark" id="phone-title"><span class="mark-main" dir="ltr">Clock</span> <span class="mark-sub">للهاتف</span></h2>
-      <p class="lede">البرنامج كله على هاتف أندرويد وحده، بلا حاسبة وبلا إنترنت. بياناتك داخل هاتفك، والوصل على طابعة بلوتوث.</p>
+      <p class="lede">البرنامج كله على هاتف أندرويد، بلا حاسبة وبلا إنترنت.</p>
       <a class="cta" href="phone/">ادخل Clock للهاتف ${icon('arrow', 'ico ico-sm')}</a>
     </div>
     <div class="side-art">${phoneFrame(phonePic('standalone-home', '', pre).replace('loading="lazy"', 'fetchpriority="high"'))}</div>
@@ -397,6 +367,53 @@ function gatePage() {
 }
 
 // ---------- Clock للكمبيوتر ----------
+// أقسام قليلة وصور كبيرة: البطل، الأنظمة (تبويبات)، يومك بالمحل (قصة تمرير)، وكل اللي يحتاجه محلك، على الهاتف، أسئلة، تواصل.
+// المعرّفات القديمة (#new، #start) باقية لأن روابط قديمة توصل لها.
+function systemsTabs(pre) {
+  const tabs = SYSTEMS.map((s, i) => `<button class="tab" type="button" role="tab" id="tab-${s.key}" aria-controls="sys-${s.key}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${icon(s.icon)}<span>${s.name}</span></button>`).join('');
+  const panels = SYSTEMS.map((s, i) => {
+    const img = SYSTEM_STORY_IMG[s.key];
+    const alt = (s.shots.find(x => x[0] === img) || [img, s.official])[1];
+    return `<div class="tpanel${i === 0 ? ' is-on' : ''}" role="tabpanel" id="sys-${s.key}" aria-labelledby="tab-${s.key}">
+        <div class="tp-copy">
+          <h3><span class="tp-ico">${icon(s.icon)}</span>${s.official}</h3>
+          <p>${s.short}</p>
+          <a class="more" href="${pre}systems/${s.file}">كل ميزات ${s.name} ${icon('arrow', 'ico ico-sm')}</a>
+        </div>
+        <div class="tp-art">${laptop(picture(img, alt, pre, { sizes: '(min-width: 1100px) 760px, (min-width: 760px) 66vw, 100vw' }))}</div>
+      </div>`;
+  }).join('\n      ');
+  return `<section class="sec sec-systems" id="systems" aria-labelledby="systems-h"${poseAttrs()}>
+  <div class="wrap">
+    ${secHead('systems', 'نظام لكل محل', 'مفتاح التفعيل يحدد نظام محلك، فتظهر لك الأقسام اللي تحتاجها فقط.')}
+    <div class="tabs" role="tablist" aria-label="الأنظمة">${tabs}</div>
+    <div class="tpanels" data-tabs>
+      ${panels}
+    </div>
+  </div>
+</section>`;
+}
+
+const highlights = (list, id, title, lead, extra = '') => `<section class="sec sec-hl" id="${id}" aria-labelledby="${id}-h"${poseAttrs()}>
+  <div class="wrap">
+    ${secHead(id, title, lead)}
+    <ul class="hl">
+      ${list.map(([ic, t, d]) => `<li>${icon(ic)}<h3>${t}</h3><p>${d}</p></li>`).join('\n      ')}
+    </ul>
+    ${extra}
+  </div>
+</section>`;
+
+const faqSection = (list, title, pre, after = '') => `<section class="sec sec-faq" id="faq" aria-labelledby="faq-h"${poseAttrs()}>
+  <div class="wrap faq-in">
+    <div class="faq-head"><h2 id="faq-h">${title}</h2><p class="sec-lead">ما لقيت جوابك؟ <a href="#contact">اسألنا مباشرة</a>.</p></div>
+    <div class="qa">
+      ${list.map(([q, a]) => `<details><summary>${q}</summary><div class="qa-a"><p>${a}${/الموبايل/.test(q) ? ` <a href="${pre}phone/">تفاصيل Clock للهاتف</a>.` : ''}</p></div></details>`).join('\n      ')}
+      ${after}
+    </div>
+  </div>
+</section>`;
+
 function pcPage() {
   const pre = '../';
   poseN = 0;
@@ -405,117 +422,61 @@ function pcPage() {
   const description = 'Clock برنامج كاشير ومحاسبة للمحلات في العراق يشتغل على حاسبة ويندوز بدون إنترنت: باركود وميزان، مخزن ونواقص، ديون وأقساط، تقارير، ووصل على واتساب. ستة أنظمة حسب نوع محلك.';
   const app = { ...softwareLd, name: 'Clock للكمبيوتر', operatingSystem: 'Windows 10, Windows 11', url: canonical };
   const c0 = CONTACTS[0];
-  const chipIcons = ['chat', 'usb', 'receipt', 'wifi', 'chart'];
 
-  const systemsStory = story({
-    id: 'systems', pre, cls: 'story-systems',
-    head: secHead('systems', 'الأنظمة', 'لكل نوع محل نظام بميزاته. مفتاح التفعيل يحدد نظام محلك، فتظهر لك الأقسام التي تحتاجها فقط.'),
-    steps: SYSTEMS.map(s => {
-      const img = SYSTEM_STORY_IMG[s.key];
-      const alt = (s.shots.find(x => x[0] === img) || [img, s.official])[1];
-      return { img, alt, html: `<span class="st-badge">${icon(s.icon)}${s.name}</span>
-          <h3>${s.official}</h3>
-          <p>${s.short}</p>
-          <ul class="ticks">${s.features.slice(0, 3).map(f => `<li>${icon('check')}${f[0]}</li>`).join('')}</ul>
-          <a class="btn btn-ghost btn-sm" href="${pre}systems/${s.file}">تفاصيل ${s.name} ${icon('arrow', 'ico ico-sm')}</a>` };
-    })
-  });
   const dayStory = story({
-    id: 'story', pre, flip: true,
-    head: secHead('story', 'شلون يشتغل بيومك', 'من أول بيعة الصبح إلى تقرير آخر الليل.'),
-    steps: STORY.map(([t, d, img, alt], i) => ({ img, alt, html: `<span class="st-n" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p>` }))
-  });
-  const newStory = story({
-    id: 'new', pre,
-    head: secHead('new', 'جديد في آخر التحديثات', 'التحديث يوصل للبرنامج تلقائياً. هذه أحدث الإضافات بصورها.', `<a class="btn btn-ghost" href="${pre}changelog.html">كل التحديثات ${icon('arrow', 'ico ico-sm')}</a>`),
-    steps: NEW_STEPS.map(([img, v, t, d, alt]) => ({ img, alt, html: `<span class="st-badge ver-badge">الإصدار <span dir="ltr">${v}</span></span><h3>${t}</h3><p>${d}</p>` }))
-  });
-  const phoneStory = story({
-    id: 'mobile', pre, device: 'phone', flip: true, cls: 'story-phone',
-    head: secHead('mobile', 'على الموبايل وأكثر من حاسبة', 'هاتفك يفتح بيانات حاسبة المحل على واي فاي المحل.'),
-    steps: [
-      ...PHONE_STEPS.map(([img, t, d, alt], i) => ({ img, alt, html: `<span class="st-n" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p>` })),
-      { img: '', alt: '', html: `<span class="st-n" aria-hidden="true">${PHONE_STEPS.length + 1}</span><h3>تريده على الهاتف وحده؟</h3><p>Clock للهاتف: البرنامج كله على هاتف أندرويد، بلا حاسبة وبلا إنترنت.</p><a class="btn btn-ghost btn-sm" href="${pre}phone/">${icon('smartphone', 'ico ico-sm')}Clock للهاتف ${icon('arrow', 'ico ico-sm')}</a>` }
-    ]
+    id: 'story', pre, cls: 'story-dark',
+    head: secHead('story', 'يومك بالمحل، أسهل', 'من أول بيعة الصبح إلى تقرير آخر الليل.'),
+    steps: STORY.map(([t, d, img, alt]) => ({ img, alt, html: `<h3>${t}</h3><p>${d}</p>` }))
   });
 
   return `${head({ title, description, canonical, pre, jsonld: [app, faqLd(FAQ), crumbsLd([['Clock', BASE], ['Clock للكمبيوتر', canonical]])] })}
 <body class="path p-pc">
 ${header(pre, 'pc')}
 <main id="main">
-<section class="hero hero-pc" aria-labelledby="hero-h" ${HERO_POSE} data-perch=".hero-laptop" data-perch-at="0.03 0.01 0.1 -10">
+<section class="hero hero-pc" aria-labelledby="hero-h" ${HERO_POSE} data-perch=".hero-laptop" data-perch-at="0.03 0.02 0.09 -10">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <h1 id="hero-h" class="kicker fade-up"><span class="dot" aria-hidden="true"></span>Clock للكمبيوتر: برنامج كاشير ومحاسبة للمحلات في العراق</h1>
+      <h1 id="hero-h" class="kicker fade-up">Clock للكمبيوتر: برنامج كاشير ومحاسبة للمحلات في العراق</h1>
       <p class="display"><span class="sr">حسابات محلك مرتبة، والإنترنت مو شرط</span>${words('حسابات محلك مرتبة،\nوالإنترنت مو شرط')}</p>
-      <p class="hero-lead fade-up" style="--d:6">Clock يشتغل على حاسبة ويندوز في محلك: البيع بالباركود، المخزن والنواقص، الديون والأقساط، والتقارير. بياناتك تبقى على حاسبتك أنت.</p>
+      <p class="hero-lead fade-up" style="--d:6">كاشير ومخزن وديون وتقارير على حاسبة محلك. بياناتك تبقى عندك.</p>
       <div class="hero-acts fade-up" style="--d:7">
         <a class="btn btn-accent btn-lg" href="${waLink(c0.intl, WA_TEXT.pc)}" rel="noopener">${icon('chat')}اسألنا على واتساب</a>
         <a class="btn btn-glass btn-lg" href="#systems">شوف الأنظمة الستة</a>
       </div>
-      <ul class="hero-facts fade-up" style="--d:8">
-        <li>${icon('check')}ويندوز 10 و11</li>
-        <li>${icon('check')}<a href="${pre}phone/">تطبيق أندرويد</a></li>
-        <li>${icon('check')}بالدينار العراقي</li>
-      </ul>
+      <p class="hero-meta fade-up" style="--d:8"><span>ويندوز 10 و11</span><a id="new" href="${pre}changelog.html">الإصدار <span dir="ltr">${LATEST.version}</span>: شنو الجديد</a></p>
     </div>
     <div class="hero-visual">
-      ${laptop(picture('phones-cashier', 'شاشة الكاشير في برنامج Clock ببيانات تجريبية: سلة فيها أجهزة موبايل والمجموع بالدينار العراقي', pre, { eager: true }), 'hero-laptop hero-device')}
-      <ul class="chips" aria-label="من ميزات البرنامج">
-        ${HERO_CHIPS.slice(0, 4).map((c, i) => `<li class="chip chip-${i + 1}" style="--d:${i}">${icon(chipIcons[i])}${c}</li>`).join('\n        ')}
-      </ul>
+      ${laptop(picture('phones-cashier', 'شاشة الكاشير في برنامج Clock ببيانات تجريبية: سلة فيها أجهزة موبايل والمجموع بالدينار العراقي', pre, { eager: true, sizes: '(min-width: 1100px) 1040px, 94vw' }), 'hero-laptop hero-device')}
     </div>
   </div>
 </section>
 
-${statsHtml(STATS, 'أرقام من البرنامج')}
-
-${systemsStory}
+${systemsTabs(pre)}
 
 ${dayStory}
 
-${newStory}
+${highlights(PC_HIGHLIGHTS, 'features', 'وكل اللي يحتاجه محلك', 'في كل الأنظمة، حسب ما يناسب نوع المحل.')}
 
-${phoneStory}
-
-<section class="features" id="features" aria-labelledby="features-h"${poseAttrs()}>
-  <div class="wrap">
-    ${secHead('features', 'شنو يسوي البرنامج', 'الميزات العامة في كل الأنظمة، حسب ما يناسب نوع المحل (مثلاً الأقساط موجودة في الهواتف والحاسبات فقط).')}
-    <div class="feat-groups">
-      ${FEATURE_GROUPS.map((g, i) => `<section class="fgroup card tilt reveal r-up" style="--d:${i % 3}" aria-labelledby="fg-${g.id}">
-        <span class="fg-ico">${icon(GROUP_ICONS[g.id])}</span>
-        <h3 id="fg-${g.id}">${g.title}</h3>
-        <dl>
-          ${g.items.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('\n          ')}
-        </dl>
-      </section>`).join('\n      ')}
-      <section class="fgroup card tilt data-note reveal r-up" style="--d:2" aria-labelledby="fg-data">
-        <span class="fg-ico">${icon('shield')}</span>
-        <h3 id="fg-data">بياناتك على حاسبتك</h3>
-        <p>البرنامج يشتغل بدون إنترنت، والبيانات محفوظة على حاسبة المحل. يأخذ نسخة احتياطية يومية تلقائياً، ونسخة كل أسبوع على فلاشة تختارها، وينبّهك إذا فاتت.</p>
-        <p>التحديثات تنزل وحدها عند توفر الإنترنت، وتُثبَّت بضغطة.</p>
-      </section>
+<section class="sec sec-mobile" id="mobile" aria-labelledby="mobile-h"${poseAttrs()}>
+  <div class="wrap mobile-in">
+    <div class="mobile-art" aria-hidden="true">
+      ${phoneFrame(phonePic('waiter-app-tables', '', pre), 'ph-back')}
+      ${phoneFrame(phonePic('phone-app-home', '', pre), 'ph-front')}
+    </div>
+    <div class="mobile-copy">
+      <h2 id="mobile-h">محلك بجيبك</h2>
+      <p class="sec-lead">افتح بيانات حاسبة المحل من هاتفك على واي فاي المحل.</p>
+      <ul class="ticks">
+        <li>${icon('check')}ملخص اليوم والكاشير والمخزن والديون</li>
+        <li>${icon('check')}تطبيق النادل يرسل الطلب للمطبخ</li>
+        <li>${icon('check')}أكثر من حاسبة بالمحل، كل وحدة بطابعتها</li>
+      </ul>
+      <a class="also-phone" href="${pre}phone/">${icon('smartphone')}<span><b>تريده على الهاتف وحده؟</b> Clock للهاتف يشتغل بلا حاسبة.</span>${icon('arrow', 'ico ico-sm')}</a>
     </div>
   </div>
 </section>
 
-<section class="start" id="start" aria-labelledby="start-h"${poseAttrs()}>
-  <div class="wrap">
-    ${secHead('start', 'شلون تبدي')}
-    <ol class="steps" data-line>
-      ${STEPS.map(([t, d], i) => `<li class="reveal r-up" style="--d:${i}"><span class="step-n" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n      ')}
-    </ol>
-  </div>
-</section>
-
-<section class="faq" id="faq" aria-labelledby="faq-h"${poseAttrs()}>
-  <div class="wrap">
-    ${secHead('faq', 'أسئلة شائعة')}
-    <div class="qa">
-      ${FAQ.map(([q, a], i) => `<details class="reveal r-up" style="--d:${Math.min(i, 3)}"><summary>${q}</summary><div class="qa-a"><p>${a}${/الموبايل/.test(q) ? ` <a href="${pre}phone/">تفاصيل Clock للهاتف</a>.` : ''}</p></div></details>`).join('\n      ')}
-    </div>
-  </div>
-</section>
+${faqSection(FAQ, 'أسئلة شائعة', pre)}
 
 ${contactSection('pc')}
 </main>
@@ -538,110 +499,45 @@ function phonePage() {
   const c0 = CONTACTS[0];
 
   const tabsStory = story({
-    id: 'app', pre, device: 'phone', flip: true, cls: 'story-phone story-tabs',
-    head: secHead('app', 'شاشة مصممة للهاتف', 'شريط سفلي بخمسة أزرار، وكل زر يفتح قسمه. الصور من التطبيق نفسه ببيانات تجريبية.'),
+    id: 'app', pre, device: 'phone', flip: true, cls: 'story-phone',
+    head: secHead('app', 'كل محلك بخمسة أزرار', 'الصور من التطبيق نفسه ببيانات تجريبية.'),
     steps: PHONE_TABS.map(([k, label, t, d]) => ({
       img: 'standalone-' + k, alt: 'تطبيق Clock للهاتف ببيانات تجريبية: ' + label,
       html: `<span class="st-badge">${icon(TAB_ICON[k])}${label}</span><h3>${t}</h3><p>${d}</p>`
     }))
   });
+  const sysRow = `<div class="sys-strip" id="what"><p>نفس الأنظمة الستة، ومفتاح التفعيل يحدد نظام محلك:</p><ul class="chips-row">${SYSTEMS.map(s => `<li><a href="${pre}systems/${s.file}">${icon(s.icon, 'ico ico-sm')}${s.name}</a></li>`).join('')}</ul></div>`;
+  const shot = (k, cls, eager) => phoneFrame(phonePic('standalone-' + k, `تطبيق Clock للهاتف ببيانات تجريبية: ${PHONE_TABS.find(t => t[0] === k)[1]}`, pre).replace('loading="lazy"', eager ? 'fetchpriority="high"' : 'loading="lazy"'), cls);
 
   return `${head({ title, description, canonical, pre, jsonld: [app, faqLd(PHONE_FAQ), crumbsLd([['Clock', BASE], ['Clock للهاتف', canonical]])] })}
 <body class="path p-phone">
 ${header(pre, 'phone')}
 <main id="main">
-<section class="hero hero-phone" aria-labelledby="hero-h" ${HERO_POSE} data-perch=".hero-device" data-perch-at="0.12 0.02 0.26 -10">
+<section class="hero hero-phone" aria-labelledby="hero-h" ${HERO_POSE} data-perch=".ph-mid" data-perch-at="0.1 0.03 0.24 -10">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <h1 id="hero-h" class="kicker fade-up"><span class="dot" aria-hidden="true"></span>Clock للهاتف: برنامج كاشير ومحاسبة على هاتف أندرويد</h1>
+      <h1 id="hero-h" class="kicker fade-up">Clock للهاتف: برنامج كاشير ومحاسبة على هاتف أندرويد</h1>
       <p class="display"><span class="sr">محلك كله بهاتفك، بلا حاسبة وبلا إنترنت</span>${words('محلك كله بهاتفك،\nبلا حاسبة وبلا إنترنت')}</p>
-      <p class="hero-lead fade-up" style="--d:6">Clock للهاتف هو برنامج Clock كامل على هاتف أندرويد: البيع، المخزن، الديون، الموردين، والتقارير. بيانات المحل داخل الهاتف نفسه.</p>
+      <p class="hero-lead fade-up" style="--d:6">برنامج Clock كامل على هاتف أندرويد. بيانات المحل داخل الهاتف نفسه.</p>
       <div class="hero-acts fade-up" style="--d:7">
         <a class="btn btn-light btn-lg" href="${waLink(c0.intl, WA_TEXT.phone)}" rel="noopener">${icon('chat')}اسأل عن Clock للهاتف</a>
-        <a class="btn btn-glass btn-lg" href="#app">شوف الشاشة</a>
+        <a class="btn btn-glass btn-lg" href="#app">شوف الشاشات</a>
       </div>
-      <ul class="hero-facts fade-up" style="--d:8">
-        <li>${icon('check')}أندرويد 7 فما فوق</li>
-        <li>${icon('check')}عربي وEnglish</li>
-        <li>${icon('check')}طابعة بلوتوث</li>
-      </ul>
+      <p class="hero-meta fade-up" style="--d:8"><span>أندرويد 7 فما فوق</span><span>عربي وEnglish</span></p>
     </div>
-    <div class="hero-visual">
-      ${phoneFrame(phonePic('standalone-home', 'تطبيق Clock للهاتف ببيانات تجريبية: الشاشة الرئيسية', pre).replace('loading="lazy"', 'fetchpriority="high"'), 'hero-device')}
-      <ul class="chips" aria-label="من ميزات التطبيق">
-        <li class="chip chip-1" style="--d:0">${icon('camera')}باركود بالكاميرا</li>
-        <li class="chip chip-2" style="--d:1">${icon('wifi')}يشتغل بدون إنترنت</li>
-        <li class="chip chip-3" style="--d:2">${icon('printer')}وصل على طابعة بلوتوث</li>
-        <li class="chip chip-4" style="--d:3">${icon('download')}نسخة احتياطية بملف</li>
-      </ul>
+    <div class="hero-visual hero-fan">
+      ${shot('sell', 'ph-side ph-l')}
+      ${shot('home', 'ph-mid hero-device', true)}
+      ${shot('debts', 'ph-side ph-r')}
     </div>
-  </div>
-</section>
-
-${statsHtml(PHONE_STATS, 'أرقام من Clock للهاتف')}
-
-<section class="sec sec-what" id="what" aria-labelledby="what-h"${poseAttrs()}>
-  <div class="wrap">
-    ${secHead('what', 'البرنامج كله على هاتفك', 'نفس برنامج Clock للكمبيوتر بحساباته وصلاحياته ووصولاته، بشاشة مرتبة للهاتف. ونفس الأنظمة الستة: مفتاح التفعيل يحدد نظام محلك.')}
-    <div class="pgrid">
-      ${PHONE_SECTIONS.map(([ic, t, d], i) => `<article class="pcard card tilt reveal r-up" style="--d:${i % 3}"><span class="fg-ico">${icon(ic)}</span><h3>${t}</h3><p>${d}</p></article>`).join('\n      ')}
-    </div>
-    <ul class="chips-row sys-row reveal r-up" aria-label="الأنظمة">${SYSTEMS.map(s => `<li><a href="${pre}systems/${s.file}">${icon(s.icon, 'ico ico-sm')}${s.name}</a></li>`).join('')}</ul>
   </div>
 </section>
 
 ${tabsStory}
 
-<section class="sec sec-only" id="phone-only" aria-labelledby="phone-only-h"${poseAttrs()}>
-  <div class="wrap">
-    ${secHead('phone-only', 'أشياء خاصة بالهاتف', 'ما يحتاجه البيع من الهاتف: الكاميرا، الطابعة، والمشاركة.')}
-    <div class="pgrid">
-      ${PHONE_ONLY.map(([ic, t, d], i) => `<article class="pcard card tilt reveal r-up" style="--d:${i % 3}"><span class="fg-ico fg-warm">${icon(ic)}</span><h3>${t}</h3><p>${d}</p></article>`).join('\n      ')}
-    </div>
-  </div>
-</section>
+${highlights(PHONE_HIGHLIGHTS, 'phone-only', 'مصمم للبيع من الهاتف', 'كل اللي يحتاجه المحل، بهاتف واحد.', sysRow).replace('<ul class="hl">', '<span id="data"></span><ul class="hl">')}
 
-<section class="sec sec-data" id="data" aria-labelledby="data-h"${poseAttrs()}>
-  <div class="wrap">
-    ${secHead('data', 'بياناتك داخل هاتفك', 'بلا حاسبة وبلا سيرفر خارجي.')}
-    <div class="data-in">
-      <dl class="dlist">
-        ${PHONE_DATA.map(([t, d], i) => `<div class="reveal r-up" style="--d:${i}"><dt>${icon('check')}${t}</dt><dd>${d}</dd></div>`).join('\n        ')}
-      </dl>
-      <section class="upd card tilt reveal r-end" aria-labelledby="upd-h">
-        <span class="fg-ico">${icon('refresh')}</span>
-        <h3 id="upd-h">التحديثات</h3>
-        <dl>
-          ${PHONE_UPDATES.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('\n          ')}
-        </dl>
-      </section>
-    </div>
-  </div>
-</section>
-
-<section class="start" id="start" aria-labelledby="start-h"${poseAttrs()}>
-  <div class="wrap">
-    ${secHead('start', 'شلون تبدي')}
-    <ol class="steps" data-line>
-      ${[
-        ['تواصل معنا', 'على واتساب أو اتصال، وأخبرنا بنوع محلك.'],
-        ['ثبّت التطبيق', 'على هاتف أندرويد 7 فما فوق.'],
-        ['فعّل بمفتاحك', 'التطبيق يعرض «رقم الجهاز»، ترسله لنا ونرسل لك مفتاح التفعيل الخاص بهاتفك.'],
-        ['ابدأ البيع', 'أضف موادك يدوياً أو من ملف Excel، وابدأ.']
-      ].map(([t, d], i) => `<li class="reveal r-up" style="--d:${i}"><span class="step-n" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n      ')}
-    </ol>
-  </div>
-</section>
-
-<section class="faq" id="faq" aria-labelledby="faq-h"${poseAttrs()}>
-  <div class="wrap">
-    ${secHead('faq', 'أسئلة عن Clock للهاتف')}
-    <div class="qa">
-      ${PHONE_FAQ.map(([q, a], i) => `<details class="reveal r-up" style="--d:${Math.min(i, 3)}"><summary>${q}</summary><div class="qa-a"><p>${a}</p></div></details>`).join('\n      ')}
-    </div>
-    <p class="also-pc reveal r-up">عندك حاسبة بالمحل؟ <a href="${pre}pc/">Clock للكمبيوتر</a> يشتغل على ويندوز، ومعه تطبيق هاتف يرتبط بالحاسبة على واي فاي المحل.</p>
-  </div>
-</section>
+${faqSection(PHONE_FAQ, 'أسئلة عن Clock للهاتف', pre, `<p class="also-pc">عندك حاسبة بالمحل؟ <a href="${pre}pc/">Clock للكمبيوتر</a> يشتغل على ويندوز، ومعه تطبيق هاتف يرتبط بالحاسبة على واي فاي المحل.</p>`)}
 
 ${contactSection('phone')}
 </main>

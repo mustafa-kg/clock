@@ -61,8 +61,47 @@
     pre.observe(st);
   });
 
-  // 4) ما يتغير مع التمرير فقط: الرأس، شريط التقدم، عمق خفيف للإطارات الثابتة
+  // 3ب) تبويبات الأنظمة: زر لكل نظام وصورة كبيرة واحدة. الأسهم تتنقل بين الأزرار. بلا جافاسكربت تظهر كل الأنظمة
+  $$('[role="tablist"]').forEach(list => {
+    const tabs = $$('[role="tab"]', list);
+    const panelOf = t => document.getElementById(t.getAttribute('aria-controls'));
+    const show = (t, focus) => {
+      tabs.forEach(x => {
+        const on = x === t;
+        x.setAttribute('aria-selected', on);
+        x.tabIndex = on ? 0 : -1;
+        const p = panelOf(x);
+        p.classList.toggle('is-on', on);
+        p.hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach(t => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', e => {
+        const i = tabs.indexOf(t);
+        const k = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1, Home: -i, End: tabs.length - 1 - i }[e.key];
+        if (k === undefined) return;
+        e.preventDefault();
+        show(tabs[(i + k + tabs.length) % tabs.length], true);
+      });
+    });
+    show(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+    // صور الأنظمة الأخرى تُحمّل قبل الوصول للقسم، حتى لا يظهر إطار فارغ عند الضغط
+    const panels = list.parentElement;
+    if (hasIO) {
+      const pre = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        $$('img[loading="lazy"]', panels).forEach(m => { m.loading = 'eager'; });
+        pre.disconnect();
+      }, { rootMargin: '100% 0px' });
+      pre.observe(panels);
+    }
+  });
+
+  // 4) ما يتغير مع التمرير فقط: الرأس، شريط التقدم، غطاء الحاسبة في البطل ينفتح، عمق خفيف للإطارات الثابتة
   const bar = document.querySelector('.progress span');
+  const lid = reduce ? null : document.querySelector('.hero-pc .hero-visual');
   const pars = reduce || !fine ? [] : $$('.stage-par');
   let queued = false;
   const onScroll = () => {
@@ -73,6 +112,8 @@
       const y = scrollY, max = root.scrollHeight - innerHeight;
       if (topBar) topBar.classList.toggle('scrolled', y > 24);
       if (bar) bar.style.transform = `scaleX(${max > 0 ? (y / max).toFixed(4) : 0})`;
+      // الغطاء مائل قليلاً للخلف عند الفتح، ويستقيم خلال أول نصف شاشة من النزول
+      if (lid && y < innerHeight * 1.2) lid.style.setProperty('--lid', Math.max(0, 1 - y / (innerHeight * 0.55)).toFixed(3));
       for (const p of pars) {
         const r = p.closest('.story-in').getBoundingClientRect();
         if (r.bottom < 0 || r.top > innerHeight) continue;

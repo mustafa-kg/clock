@@ -49,6 +49,7 @@ node build.mjs --changelog ..\Clock\public\changelog.json
 | `404.html` | صفحة «غير موجودة» |
 | `assets/style.css` | التصميم (فاتح وداكن حسب إعداد الجهاز) |
 | `assets/img/` | صور البرنامج من النسخة التجريبية ببيانات وهمية (WebP) |
+| `assets/fonts/` | خط Alexandria (عربي ولاتيني) محفوظ مع الموقع، رخصته OFL في `OFL.txt` |
 | `assets/og.jpg` | الصورة التي تظهر عند مشاركة الرابط |
 | `sitemap.xml`, `robots.txt`, `.nojekyll` | لمحركات البحث وGitHub Pages |
 | `site.config.json`, `build.mjs`, `src/` | الإعدادات وأداة البناء والنصوص |
