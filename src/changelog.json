@@ -1,6 +1,62 @@
 {
   "versions": [
     {
+      "version": "1.6.0",
+      "date": "2026-12-02",
+      "notes": [
+        "اللغة الإنجليزية: البرنامج كاملاً بالعربية أو الإنجليزية، يختار لغة الويندوز أول مرة ويتغير من الإعدادات أو زر اللغة",
+        "لغة الوصل والتقارير المطبوعة ورسائل الواتساب للزبائن منفصلة: تختارها من الإعدادات",
+        "الحاسبات المرتبطة والهواتف تتبع لغتها أو اختيارها",
+        "إصلاحات عامة"
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-02",
+      "notes": [
+        "تجربة مجانية 7 أيام للزبون الجديد بلا مفتاح، وبعد انتهائها تبقى البيانات للعرض والنسخ حتى التفعيل",
+        "البرنامج يعمل حتى لو كان برنامج آخر (مثل XAMPP) يستعمل نفس المنفذ، ويجده الهاتف والحاسبات المرتبطة وحدها",
+        "سرعة أكبر وتنقل أسلس على الحاسبات والهواتف الضعيفة، ونافذة واتساب لا تثقل الحاسبة",
+        "حركة الوضع الليلي أنعم، وتبديل فوري على الأجهزة البطيئة",
+        "إصلاحات عامة"
+      ],
+      "notesEn": [
+        "A free 7-day trial for new customers without a key. After it ends, the data stays available to view and copy until activation",
+        "The program works even when another program (such as XAMPP) uses the same port, and phones and linked PCs find it by themselves",
+        "Faster and smoother on slow PCs and phones, and the WhatsApp window no longer slows the PC down",
+        "Smoother dark mode animation, and instant switching on slow devices",
+        "General fixes"
+      ]
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-12-02",
+      "notes": [
+        "حركة دائرية ناعمة عند التبديل بين الوضع الليلي والنهاري",
+        "إصلاحات عامة"
+      ],
+      "notesEn": [
+        "A smooth circular animation when switching between dark and light mode",
+        "General fixes"
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-01",
+      "notes": [
+        "سعر الصرف: المادة تُسعَّر بالدينار (ثابت) أو بالدولار (يتغير سعرها بالدينار مع سعر الصرف)، والبيع بالدينار دائماً",
+        "فاتورة الشراء: كل مادة بعملتها دولار أو دينار، وحساب المورد بعملته والتسديد بأي عملة، والكلفة بسعر صرف يوم الشراء",
+        "الدفع بالبطاقة في الكاشير: لا يدخل الصندوق ويظهر في التقارير وتقرير الواتساب (يُفعَّل من الإعدادات)",
+        "إصلاحات عامة"
+      ],
+      "notesEn": [
+        "Exchange rate: an item is priced in dinars (fixed) or in dollars (its dinar price follows the exchange rate), and sales are always in dinars",
+        "Purchase invoice: each item in its own currency, dollar or dinar, the supplier account in its own currency with payment in any currency, and the cost at the exchange rate of the purchase day",
+        "Card payment at the cashier: it does not go into the cash drawer and shows in the reports and the WhatsApp report (turn it on in Settings)",
+        "General fixes"
+      ]
+    },
+    {
       "version": "1.3.0",
       "date": "2026-12-01",
       "notes": [
@@ -10,6 +66,14 @@
         "إرسال الطلبية للمورد على واتساب من قائمة النواقص، وتحويلها لفاتورة شراء عند الوصول",
         "الحزم: أكثر من مادة تُباع معاً بسعر واحد والمخزن ينقص من كل مادة",
         "إصلاحات عامة"
+      ],
+      "notesEn": [
+        "New system: computer store and repair, with device specs, a PC repair workshop and PC builds from parts",
+        "Employee attendance: hours, lateness, absences and a monthly statement, off until the manager turns it on",
+        "Scale barcode: the scale label is read at the cashier with the correct weight and price",
+        "Send the order to the supplier on WhatsApp from the low stock list, and turn it into a purchase invoice when it arrives",
+        "Bundles: several items sold together at one price, with stock taken from each item",
+        "General fixes"
       ]
     },
     {
@@ -22,6 +86,14 @@
         "رمز الإدارة يُكتب في مربع صغير مكان العمل، والعمل يكمل ولا يضيع ما كتبته",
         "بطاقات الهدايا: تعديل البيانات وتمديد الانتهاء وشحن الرصيد، والبطاقة المطبوعة تظهر الرصيد الباقي",
         "إصلاحات عامة"
+      ],
+      "notesEn": [
+        "View and edit an invoice from «Recent invoices»: editing corrects stock, the cash drawer, debt and points automatically",
+        "Send the receipt on WhatsApp as an image or PDF to the customer's number, from one WhatsApp window inside the program",
+        "Recycle bin: deleted items, people and suppliers stay for 30 days and the manager can restore them",
+        "The Admin PIN is entered in a small box right where you work, and the work continues without losing what you typed",
+        "Gift cards: edit details, extend expiry and top up the balance, and the printed card shows the remaining balance",
+        "General fixes"
       ]
     },
     {
@@ -34,6 +106,14 @@
         "حوافز الموظفين: نسبة من مبيعات كل موظف يحددها المدير (مطفأة حتى يفعّلها)",
         "تنبيه غلاء سعر الشراء مع سعر بيع مقترح يحفظ نفس الربح",
         "إصلاحات عامة"
+      ],
+      "notesEn": [
+        "Gift cards: sell a card for an amount with a code and barcode, redeemed at the cashier in several payments until its balance runs out",
+        "Automatic weekly backup to a USB drive, with an alert if it was not saved",
+        "Peak hours report: which hour and which day have the most sales",
+        "Employee incentives: a percentage of each employee's sales set by the manager (off until turned on)",
+        "Purchase price rise alert with a suggested selling price that keeps the same profit",
+        "General fixes"
       ]
     },
     {
@@ -45,6 +125,13 @@
         "كل حاسبة مرتبطة تطبع على طابعتها وتقرأ بقارئها، ورسالة واضحة إن انطفأت الرئيسية مع إعادة اتصال تلقائية",
         "تصحيح ظهور تاريخ فاتورة الشراء في مرتجع المورد",
         "إصلاحات عامة"
+      ],
+      "notesEn": [
+        "Connect several PCs in the same shop to one set of data: a main PC and linked PCs on the shop network, with the manager's approval",
+        "The main PC key sets the number of extra PCs, and old keys stay valid",
+        "Each linked PC prints on its own printer and reads with its own scanner, with a clear message and automatic reconnection if the main PC is turned off",
+        "Fixed how the purchase invoice date shows in supplier returns",
+        "General fixes"
       ]
     },
     {
@@ -57,6 +144,14 @@
         "رسائل واتساب للزبائن: اختر الزبائن واكتب الرسالة، ثم أرسلها زبوناً بعد زبون بلا تكرار",
         "تقرير اليوم لصاحب المحل على الواتساب: ملخص المبيعات والربح والديون والمخزن بضغطة، ويُعرض بعد إغلاق الصندوق",
         "إصلاحات عامة"
+      ],
+      "notesEn": [
+        "Return goods to the supplier: from a purchase invoice or as a free return, with a reason, taken out of stock and off the supplier account or received in cash, with a receipt",
+        "Gaming lounge: offers, loyalty points, linking the customer by phone number, and the customer display on the station invoice",
+        "Restaurant delivery: delivery orders with address, driver and fee, a board of order statuses, and each driver's account and handover to the cash drawer",
+        "WhatsApp messages to customers: choose the customers and write the message, then send it customer by customer without duplicates",
+        "Today's report to the shop owner on WhatsApp: a summary of sales, profit, debts and stock in one click, also offered after closing the cash drawer",
+        "General fixes"
       ]
     },
     {
@@ -70,6 +165,15 @@
         "الحجوزات للمطعم وصالة الألعاب: حجز طاولة أو جهاز بوقت، وشارة على البطاقة وتنبيه قبل الموعد",
         "الصيدلية: حقل المادة الفعالة، والبحث به، ونافذة البدائل المتوفرة عند نفاد الدواء",
         "البرنامج أسرع في الفتح، وأسرع في التقارير مع البيانات الكبيرة، وإصلاحات عامة"
+      ],
+      "notesEn": [
+        "Customer records: each customer by phone number, with a profile of their purchases, debts, installments and repairs, linked to a sale by typing the number at the cashier",
+        "Offers: a percentage discount on an item or category, and «Buy X, get Y free», with dates, days and hours, applied automatically in the cart",
+        "Loyalty points: customers collect points from their purchases and spend them as a discount (turn it on in Settings)",
+        "Customer display: a second screen that shows the customer the cart, the total and the change",
+        "Reservations for restaurants and gaming lounges: reserve a table or station for a time, with a badge on the card and a reminder before the time",
+        "Pharmacy: an active ingredient field, search by it, and a window of available alternatives when a medicine runs out",
+        "The program opens faster and reports are faster with large data, plus general fixes"
       ]
     },
     {
@@ -82,6 +186,14 @@
         "رسم «تطور المبيعات» بأرقام مرتبة وأشهر لا تتراكب في الشاشات الضيقة",
         "سجل الحركات أسرع مع الحركات الكثيرة، ورصيد المادة الأول يظهر «رصيد افتتاحي»",
         "المرتجع من فاتورة عليها خصم بالدينار الكامل بلا كسور، وإصلاحات عامة في العرض والتواريخ"
+      ],
+      "notesEn": [
+        "Supplier and customer statements open on «Owed only»: the invoices that still have debt, with the paid and remaining amount of each",
+        "The cart is saved for each account and stays after the program is closed, and «Checkout» waits for a price or quantity change to be confirmed before selling",
+        "«Apply stock count» calculates the differences after the last entered quantity is confirmed",
+        "The «Sales trend» chart has tidy numbers and months that do not overlap on narrow screens",
+        "The movements log is faster with many movements, and an item's first balance shows as «Opening balance»",
+        "Returns from an invoice with a discount use whole dinars without fractions, plus general fixes to display and dates"
       ]
     },
     {
@@ -98,6 +210,18 @@
         "تواريخ الصلاحية: دفعات بتواريخ انتهاء، البيع من الأقرب انتهاءً، وتنبيه بالقريب والمنتهي",
         "عرض السعر: حفظ السلة كعرض سعر وطباعته أو إرساله، وتحويله لفاتورة بضغطة",
         "بطاقة رمز الإدارة في الإعدادات بشكل أوضح، وإصلاحات عامة"
+      ],
+      "notesEn": [
+        "End-of-day cash close: count the cash and compare it with the expected amount, with a receipt, even for a single-account shop, plus a daily summary and an over/short report for each cashier",
+        "Customer statement on WhatsApp: a button prepares an image of the statement and a ready message, and any receipt or statement can be saved as PDF",
+        "«Due today» list for installments and debts, with a WhatsApp reminder for each customer",
+        "New reports: best sellers, profit per item and per category, and slow-moving items for any period, with printing and export to Excel",
+        "Order suggestions based on sales speed, grouped by supplier, opening a ready purchase list",
+        "Stock count: a counting session with barcode and camera, reviewing the differences and applying them all at once with a report",
+        "IMEI and warranty: the number of each device sold, the warranty on the receipt, and search by number",
+        "Expiry dates: batches with expiry dates, selling the nearest expiry first, and alerts for items near or past expiry",
+        "Price quote: save the cart as a price quote, print or send it, and turn it into an invoice in one click",
+        "A clearer Admin PIN card in Settings, plus general fixes"
       ]
     }
   ]
