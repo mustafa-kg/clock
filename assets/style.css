@@ -319,17 +319,19 @@ dd { margin: 0; color: var(--ink-2); font-size: .97rem; }
 .rel li::marker { color: var(--accent); }
 
 /* ---------- التذييل ---------- */
-.foot { position: relative; z-index: 46; background: #070a26; color: var(--on-night-2); padding: 3.5rem 0 6rem; font-size: .98rem; }
+.foot { position: relative; z-index: 46; background: #070a26; color: var(--on-night-2); padding: 2.2rem 0 5.5rem; font-size: .95rem; }
 .foot a { color: var(--on-night); text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
-.foot-in { display: grid; gap: 2rem; grid-template-columns: 1fr; }
-@media (min-width: 760px) { .foot-in { grid-template-columns: 1.4fr 1fr 1fr; } }
-.foot-brand { display: flex; align-items: center; gap: .5rem; font-weight: 700; color: var(--on-night); font-size: 1.2rem; margin-bottom: .4rem; }
+.foot-in { display: grid; gap: 1.1rem; }
+.foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-bottom: 1.1rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+.foot-brand { display: flex; align-items: center; gap: .5rem; font-weight: 700; color: var(--on-night); font-size: 1.15rem; margin: 0; }
+.foot-brand span { font-weight: 400; font-size: .92rem; color: var(--on-night-2); }
 .foot-brand img { border-radius: 7px; }
-.foot-h { color: var(--on-night); font-weight: 600; margin-bottom: .4rem; }
 .foot ul { list-style: none; margin: 0; padding: 0; }
-.foot li { padding: .25rem 0; }
-.foot-note { margin-top: 2rem; font-size: .88rem; }
+.foot-people { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+.foot-row { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+.foot-sys a { color: var(--on-night-2); font-size: .9rem; }
+.foot-note { margin: .3rem 0 0; font-size: .82rem; opacity: .75; }
 
 /* ---------- زر واتساب العائم: نبضة ثلاث مرات عند الفتح ثم يسكن ---------- */
 .fab-box { position: fixed; inset-inline-end: 16px; bottom: 16px; z-index: 55; }
@@ -460,8 +462,6 @@ dd { margin: 0; color: var(--ink-2); font-size: .97rem; }
 .sys-where { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; color: var(--on-night-2); margin: 0; }
 .sys-where a { color: var(--on-night); }
 .sys-where .ico { color: #ffb37a; }
-.foot-people { margin-top: .8rem !important; }
-.foot-people li { padding: .15rem 0; }
 
 /* ---------- الشعار الطائر: طبقة ثابتة فوق المحتوى وتحت الرأس ---------- */
 .fly-layer { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }

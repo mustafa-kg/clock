@@ -295,21 +295,14 @@ function fab(kind = 'any') {
 function footer(pre, kind = 'any') {
   return `<footer class="foot">
   <div class="wrap foot-in">
-    <div>
-      <p class="foot-brand"><img src="${pre}assets/logo-64.webp" width="28" height="28" alt="" loading="lazy">Clock</p>
-      <p>برنامج كاشير وإدارة للمحلات في العراق: للكمبيوتر بويندوز 10 و11، وللهاتف بأندرويد 7 فما فوق. إصدار الكمبيوتر الحالي ${LATEST.version}.</p>
-      <ul class="foot-people">${CONTACTS.map(c => `<li>${esc(c.name)}: <a href="tel:${c.tel}" dir="ltr">${c.display}</a></li>`).join('')}</ul>
+    <div class="foot-top">
+      <p class="foot-brand"><img src="${pre}assets/logo-64.webp" width="28" height="28" alt="" loading="lazy">Clock <span>كاشير وإدارة للمحلات في العراق</span></p>
+      <ul class="foot-people">${CONTACTS.map(c => `<li>${esc(c.name)} <a href="tel:${c.tel}" dir="ltr">${c.display}</a></li>`).join('')}</ul>
     </div>
-    <nav aria-label="Clock">
-      <p class="foot-h">Clock</p>
-      <ul><li><a href="${pre}pc/">Clock للكمبيوتر</a></li><li><a href="${pre}phone/">Clock للهاتف</a></li><li><a href="${pre}changelog.html">سجل التحديثات</a></li><li><a href="${pre}privacy.html">سياسة الخصوصية</a></li></ul>
-    </nav>
-    <nav aria-label="الأنظمة">
-      <p class="foot-h">الأنظمة</p>
-      <ul>${SYSTEMS.map(s => `<li><a href="${pre}systems/${s.file}">${s.name}</a></li>`).join('')}</ul>
-    </nav>
+    <nav class="foot-row" aria-label="Clock"><a href="${pre}pc/">للكمبيوتر</a><a href="${pre}phone/">للهاتف</a><a href="${pre}changelog.html">سجل التحديثات</a><a href="${pre}privacy.html">الخصوصية</a></nav>
+    <nav class="foot-row foot-sys" aria-label="الأنظمة">${SYSTEMS.map(s => `<a href="${pre}systems/${s.file}">${s.name}</a>`).join('')}</nav>
+    <p class="foot-note">الإصدار ${LATEST.version} · الصور من نسخة تجريبية ببيانات وهمية</p>
   </div>
-  <p class="wrap foot-note">الصور في هذا الموقع من نسخة تجريبية للبرنامج ببيانات وهمية. شاشة الهاتف في صفحة Clock للهاتف رسم توضيحي.</p>
 </footer>
 ${fab(kind)}
 </body>
