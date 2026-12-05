@@ -340,8 +340,6 @@ void main(){
       hover(k) { items.forEach(it => { it.want = it.c.slot === k && k >= 0 ? 1 : 0; }); },
       render(p) {
         let busy = false;
-        const TOTAL = L + n * RSTEP, END = L;
-        const o = span(p, 0.14, 0.63) * TOTAL;
         for (let i = 0; i < n; i++) {
           const it = items[i], u = it.mat.uniforms;
           if (it.loaded && it.fade < 1) { it.fade = Math.min(1, it.fade + 0.07); busy = true; }
@@ -349,17 +347,12 @@ void main(){
           const want = (landed && it.want) || 0;
           if (Math.abs(want - it.hover) > 0.003) { it.hover += (want - it.hover) * 0.2; busy = true; } else it.hover = want;
           u.uHover.value = it.hover;
-          const c = o - i * RSTEP;
-          if (c < END) {
-            it.mesh.visible = c > -RW;
-            if (it.mesh.visible) onRail(it, c);
-          } else if (it.c.slot < 0) {
-            it.mesh.visible = false; // صور الشريط فقط تخرج من الشاشة ولا تعود
-          } else {
-            const st = mix(0.14, 0.63, (END + i * RSTEP) / TOTAL);
-            it.mesh.visible = true;
-            onGrid(it, out(span(p, st, st + 0.13)));
-          }
+          // بلا شريط (طلب صاحب البرنامج 2026-12-05): بطاقات الأنظمة تطير لمكانها بالشبكة وحدة بعد وحدة
+          if (it.c.slot < 0) { it.mesh.visible = false; continue; }
+          const st = 0.3 + it.c.slot * 0.06;
+          const q = out(span(p, st, st + 0.18));
+          it.mesh.visible = q > 0.001;
+          if (it.mesh.visible) onGrid(it, q);
         }
         renderer.render(world, cam);
         return busy;
