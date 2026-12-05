@@ -272,18 +272,8 @@ function fab(kind = 'any') {
 }
 
 function footer(pre, kind = 'any') {
-  return `<footer class="foot">
-  <div class="wrap foot-in">
-    <div class="foot-top">
-      <p class="foot-brand"><img src="${pre}assets/logo-64.webp" width="28" height="28" alt="" loading="lazy">Clock <span>كاشير وإدارة للمحلات في العراق</span></p>
-      <ul class="foot-people">${CONTACTS.map(c => `<li>${esc(c.name)} <a href="tel:${c.tel}" dir="ltr">${c.display}</a></li>`).join('')}</ul>
-    </div>
-    <nav class="foot-row" aria-label="Clock"><a href="${pre}pc/">للكمبيوتر</a><a href="${pre}phone/">للهاتف</a><a href="${pre}changelog.html">سجل التحديثات</a><a href="${pre}privacy.html">الخصوصية</a></nav>
-    <nav class="foot-row foot-sys" aria-label="الأنظمة">${SYSTEMS.map(s => `<a href="${pre}systems/${s.file}">${s.name}</a>`).join('')}</nav>
-    <p class="foot-note">الإصدار ${LATEST.version} · الصور من نسخة تجريبية ببيانات وهمية</p>
-  </div>
-</footer>
-${fab(kind)}
+  // التذييل أُزيل بطلب صاحب البرنامج (2026-12-05)؛ أرقام التواصل في قسم «تواصل» وزر واتساب العائم
+  return `${fab(kind)}
 </body>
 </html>
 `;
