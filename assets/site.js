@@ -165,7 +165,9 @@
       }).filter(z => z.start <= max);
       list.forEach(z => { z.start = Math.min(z.start, max); z.end = Math.min(z.end, max); });
       if (list.length) list[0].start = 0;
-      list.push({ start: max, end: max }); // التذييل: آخر الصفحة
+      // آخر الصفحة: منطقة وقوف فقط إذا بقيت مسافة بعد آخر قسم. بدون هذا الشرط (بعد حذف التذييل) كان الصعود من الأسفل يعلق
+      const lastEnd = list.length ? list[list.length - 1].end : -1;
+      if (lastEnd < max - 1) list.push({ start: max, end: max });
       return (zoneList = list);
     };
     if (path) {
