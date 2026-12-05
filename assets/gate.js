@@ -10,9 +10,9 @@
   // ---------- الجهتان ----------
   const sideOf = el => {
     if (!el || !el.closest || !gate.contains(el)) return null;
-    return el.closest('.pc-panel, .side--pc') ? 'pc' : el.closest('.side--phone') || el === gate ? 'phone' : null;
+    return el.closest('.pc-panel, .side--pc') ? 'pc' : el.closest('.side--phone, .phone-bg') || el === gate ? 'phone' : null; // الخلفية البرتقالية جزء من جهة الهاتف (بدونها كان المرور يتقلّب بين هاتف/لا شيء)
   };
-  const setActive = side => { if (!gate.dataset.enter) gate.dataset.active = side || 'none'; };
+  const setActive = side => { const v = side || 'none'; if (!gate.dataset.enter && gate.dataset.active !== v) gate.dataset.active = v; };
   let lastPointer = 'mouse';
   gate.addEventListener('pointerdown', e => { lastPointer = e.pointerType; });
   gate.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') setActive(sideOf(e.target)); });
