@@ -46,25 +46,46 @@
   // ---------- النزول للبوابة: النسختان تدخلان من جهتيهما وتندمجان (طلب صاحب البرنامج 2026-12-05) ----------
   // --g من 0 إلى 1 حسب التمرير داخل .gate-track، بإطار واحد لكل حدث تمرير فقط (لا حركة مستمرة)
   const track = gate.closest('.gate-track');
+  // نفس نظام الواجهة فوقها: تقدّم ناعم يلحق التمرير (p يقترب من target)، ومراحل متتابعة لكل عنصر
   const out = t => 1 - (1 - t) ** 3;
-  let raf = 0, shown = false;
-  const ready = () => { if (shown) return; shown = true; gate.classList.add('is-ready'); setTimeout(() => gate.classList.add('settled'), 900); };
-  function update() {
-    raf = 0;
+  const span = (x, s, e) => Math.min(1, Math.max(0, (x - s) / (e - s)));
+  const copies = [...gate.querySelectorAll('.side-copy')].map(c => [...c.children]);
+  const arts = [...gate.querySelectorAll('.side-art')];
+  let raf = 0, p = 0, target = 0, shown = false;
+  const ready = () => { if (shown) return; shown = true; gate.classList.add('is-ready', 'settled'); };
+  function measure() {
     const r = track.getBoundingClientRect(), vh = innerHeight;
     const room = Math.max(1, r.height - vh);
-    // يبدأ الدخول مع ظهور البوابة من الأسفل، وينتهي قبل نهاية المسار بقليل
-    const g = out(Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.9 + room * 0.75))));
-    gate.style.setProperty('--g', g.toFixed(4));
-    gate.classList.toggle('is-merged', g > 0.999);
-    if (g > 0.45) ready();
+    // يبدأ مع ظهور البوابة من الأسفل، ويكتمل قبل نهاية المسار فيبقى المشهد ثابتاً لحظة
+    target = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.9 + room * 0.85)));
   }
-  const ask = () => { if (!raf) raf = requestAnimationFrame(update); };
+  function paint() {
+    gate.style.setProperty('--g', out(span(p, 0, 0.5)).toFixed(4));
+    copies.forEach(list => list.forEach((el, k) => {
+      const q = out(span(p, 0.3 + k * 0.07, 0.52 + k * 0.07));
+      el.style.opacity = q.toFixed(3);
+      el.style.translate = '0 ' + ((1 - q) * 30).toFixed(1) + 'px';
+    }));
+    const q = out(span(p, 0.48, 0.8));
+    arts.forEach(el => { el.style.opacity = q.toFixed(3); el.style.scale = (0.9 + 0.1 * q).toFixed(4); });
+    gate.classList.toggle('is-merged', p > 0.999);
+  }
+  function tick() {
+    raf = 0;
+    measure();
+    const d = target - p;
+    p = Math.abs(d) < 2e-4 ? target : p + d * 0.09;
+    paint();
+    if (p !== target) raf = requestAnimationFrame(tick); // يتوقف تماماً عند الوصول (لا إطارات في السكون)
+  }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   if (reduce.matches || !track) { gate.style.setProperty('--g', '1'); if (track) track.style.height = 'auto'; requestAnimationFrame(ready); }
   else {
+    gate.classList.add('gate--scrub');
+    ready();
+    measure(); p = target; paint(); // فتح الصفحة في منتصف القسم لا يعيد الحركة
     addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', ask);
-    update();
   }
   // «اختر نسختك ↓»: ينزل لنهاية الدمج، لا لبدايته
   document.addEventListener('click', e => {

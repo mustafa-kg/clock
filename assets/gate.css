@@ -46,7 +46,7 @@ button { font: inherit; }
   background: #05061a;
 }
 /* النزول للبوابة: كل نسخة تدخل من جهتها وتلتقيان عند الخط الأبيض (--g من 0 إلى 1 يضبطه gate.js مع التمرير) */
-.gate-track { position: relative; height: 150vh; height: 150svh; }
+.gate-track { position: relative; height: 230vh; height: 230svh; }
 html:not(.js) .gate-track, html.reveal-all .gate-track { height: auto; }
 .phone-bg {
   position: absolute; z-index: 1; inset: 0;
@@ -59,7 +59,8 @@ html:not(.js) .gate-track, html.reveal-all .gate-track { height: auto; }
 .pc-panel { translate: calc((1 - var(--g)) * 48vw) 0; }
 .side--phone { translate: calc((var(--g) - 1) * 10vw) 0; }
 .side--pc { translate: calc((1 - var(--g)) * 10vw) 0; }
-.side--phone, .side--pc { opacity: clamp(0, calc((var(--g) - .35) * 2.2), 1); }
+/* مع التمرير يتحكم gate.js بظهور كل عنصر؛ تبقى حركة التكبير عند المرور فقط */
+.gate--scrub .side-copy > *, .gate--scrub .side-art { transition: transform .7s var(--ease); }
 .gate[data-active="phone"] { --shift: 7vw; }
 .gate[data-active="pc"] { --shift: -7vw; }
 .pc-panel {
@@ -135,7 +136,7 @@ html.js:not(.reveal-all) .gate:not(.is-ready) .side-art { opacity: 0; translate:
 
 /* ---------- الهاتف عمودياً: الخط يقطع الشاشة بالعرض، الكمبيوتر فوق ---------- */
 @media (orientation: portrait) and (max-width: 820px) {
-  .gate-track { height: 145vh; height: 145svh; }
+  .gate-track { height: 210vh; height: 210svh; }
   .phone-bg { translate: 0 calc((1 - var(--g)) * 34svh); }
   .pc-panel { translate: 0 calc((var(--g) - 1) * 40svh); }
   .side--phone { translate: 0 calc((1 - var(--g)) * 8svh); }
