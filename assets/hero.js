@@ -106,7 +106,7 @@
   }
 
   function dom(p) {
-    head.style.transform = `translate3d(0,${((1 - out(span(p, 0, 0.12))) * 0.34 * vh).toFixed(2)}px,0)`;
+    head.style.transform = `translate3d(0,${((1 - out(span(p, 0, 0.12))) * 0.14 * vh).toFixed(2)}px,0)`;
     const e = span(p, 0, 0.58) ** 1.6 * 1.26 * vw; // يتقاطعان قرب 0.2 ويخرجان قبل 0.58
     l1.style.transform = `translate3d(${(off - e).toFixed(2)}px,0,0)`;
     l2.style.transform = `translate3d(${(e - off).toFixed(2)}px,0,0)`;

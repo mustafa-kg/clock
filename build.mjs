@@ -350,7 +350,7 @@ function gatePage() {
 <section class="rb" aria-labelledby="rb-h">
   <div class="rb-track">
     <div class="rb-stage" data-cards='${esc(JSON.stringify(ribbon))}'>
-      <div class="rb-fx" aria-hidden="true"><div class="rb-glow"></div><div class="rb-hair"></div><div class="rb-plus"></div></div>
+      <div class="rb-fx" aria-hidden="true"><div class="rb-glow"></div></div>
       <div class="rb-head">
         <h1 id="rb-h" class="rb-h1"><span class="rb-l rb-l1">كل محلك</span> <span class="rb-l rb-l2">بضغطة</span><span class="sr">: Clock، برنامج كاشير ومحاسبة للمحلات في العراق، للكمبيوتر وللهاتف</span></h1>
         <p class="rb-cap">كاشير ومحاسبة للمحلات في العراق، بدون إنترنت</p>
