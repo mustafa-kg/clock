@@ -371,8 +371,10 @@ function gatePage() {
   </div>
 </section>
 
+<div class="gate-track">
 <div id="gate" class="gate" data-active="none" tabindex="-1">
   <h2 class="sr">اختر نسختك: Clock للكمبيوتر أو Clock للهاتف</h2>
+  <div class="phone-bg" aria-hidden="true"></div>
   <div class="pc-panel" aria-hidden="true"></div>
 
   <section class="side side--pc" data-side="pc" aria-labelledby="pc-title">
@@ -394,6 +396,7 @@ function gatePage() {
     </div>
     <div class="side-art">${phoneFrame(phonePic('standalone-home', '', pre))}</div>
   </section>
+</div>
 </div>
 </main>
 

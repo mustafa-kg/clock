@@ -43,11 +43,35 @@
     gate.dataset.active = 'none';
   });
 
-  // ---------- الدخول: الجهتان تظهران أول ما يوصل الزائر للبوابة (بعد الشريط ثلاثي الأبعاد) ----------
-  const ready = () => { gate.classList.add('is-ready'); setTimeout(() => gate.classList.add('settled'), 900); };
-  if (reduce.matches || !('IntersectionObserver' in window)) requestAnimationFrame(ready);
-  else {
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); ready(); } }, { threshold: 0.3 });
-    io.observe(gate);
+  // ---------- النزول للبوابة: النسختان تدخلان من جهتيهما وتندمجان (طلب صاحب البرنامج 2026-12-05) ----------
+  // --g من 0 إلى 1 حسب التمرير داخل .gate-track، بإطار واحد لكل حدث تمرير فقط (لا حركة مستمرة)
+  const track = gate.closest('.gate-track');
+  const out = t => 1 - (1 - t) ** 3;
+  let raf = 0, shown = false;
+  const ready = () => { if (shown) return; shown = true; gate.classList.add('is-ready'); setTimeout(() => gate.classList.add('settled'), 900); };
+  function update() {
+    raf = 0;
+    const r = track.getBoundingClientRect(), vh = innerHeight;
+    const room = Math.max(1, r.height - vh);
+    // يبدأ الدخول مع ظهور البوابة من الأسفل، وينتهي قبل نهاية المسار بقليل
+    const g = out(Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.9 + room * 0.75))));
+    gate.style.setProperty('--g', g.toFixed(4));
+    gate.classList.toggle('is-merged', g > 0.999);
+    if (g > 0.45) ready();
   }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(update); };
+  if (reduce.matches || !track) { gate.style.setProperty('--g', '1'); if (track) track.style.height = 'auto'; requestAnimationFrame(ready); }
+  else {
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    update();
+  }
+  // «اختر نسختك ↓»: ينزل لنهاية الدمج، لا لبدايته
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href="#gate"]');
+    if (!a || !track) return;
+    e.preventDefault();
+    const top = track.getBoundingClientRect().top + scrollY + (track.offsetHeight - innerHeight);
+    scrollTo({ top, behavior: reduce.matches ? 'auto' : 'smooth' });
+  });
 })();
