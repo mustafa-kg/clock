@@ -405,9 +405,11 @@ function systemsTabs(pre) {
     const alt = (s.shots.find(x => x[0] === img) || [img, s.official])[1];
     return `<div class="tpanel${i === 0 ? ' is-on' : ''}" role="tabpanel" id="sys-${s.key}" aria-labelledby="tab-${s.key}">
         <div class="tp-copy">
-          <h3><span class="tp-ico">${icon(s.icon)}</span>${s.official}</h3>
+          <span class="tp-ico">${icon(s.icon)}</span>
+          <h3>${s.official}</h3>
           <p>${s.short}</p>
-          <a class="more" href="${pre}systems/${s.file}">كل ميزات ${s.name} ${icon('arrow', 'ico ico-sm')}</a>
+          <ul class="tp-feats">${s.features.slice(0, 4).map(f => `<li>${icon('check', 'ico ico-sm')}${esc(f[0])}</li>`).join('')}</ul>
+          <a class="tp-more" href="${pre}systems/${s.file}">كل ميزات ${s.name} ${icon('arrow', 'ico ico-sm')}</a>
         </div>
         <div class="tp-art">${laptop(picture(img, alt, pre, { sizes: '(min-width: 1100px) 760px, (min-width: 760px) 66vw, 100vw' }))}</div>
       </div>`;

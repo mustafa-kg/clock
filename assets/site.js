@@ -75,6 +75,8 @@
         p.hidden = !on;
       });
       if (focus) t.focus();
+      // بالهاتف الشريط يتمرر أفقياً: نجعل التبويب المختار ظاهراً
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
     };
     tabs.forEach(t => {
       t.addEventListener('click', () => show(t));
