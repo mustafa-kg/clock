@@ -397,12 +397,6 @@ function gatePage() {
 </div>
 </main>
 
-<footer class="gate-foot">
-  <div class="gf-in">
-    <p><b>Clock</b> برنامج كاشير ومحاسبة للمحلات في العراق. الأنظمة: ${SYSTEMS.map(s => `<a href="systems/${s.file}">${s.name}</a>`).join('، ')}.</p>
-    <p>${CONTACTS.map(c => `${esc(c.name)} <a href="tel:${c.tel}" dir="ltr">${c.display}</a>`).join(' · ')} · <a href="changelog.html">سجل التحديثات</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
-  </div>
-</footer>
 </body>
 </html>
 `;

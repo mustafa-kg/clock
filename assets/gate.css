@@ -117,10 +117,7 @@ html.js:not(.reveal-all) .gate:not(.is-ready) .side-art { opacity: 0; translate:
 .gate[data-enter="pc"] .side--pc { transform: translateX(calc(-23vw - 4.5vh)); }
 
 /* ---------- تحت البوابة: سطران للروابط والأرقام ---------- */
-.gate-foot { background: #070a26; color: #c3caf2; font-size: .95rem; padding: 1.6rem 4vw 2rem; }
 .gf-in { max-width: 1180px; margin: 0 auto; }
-.gate-foot p { margin: .3rem 0; line-height: 1.9; }
-.gate-foot a { color: #fff; text-underline-offset: 3px; }
 
 /* ---------- الهاتف عمودياً: الخط يقطع الشاشة بالعرض، الكمبيوتر فوق ---------- */
 @media (orientation: portrait) and (max-width: 820px) {
